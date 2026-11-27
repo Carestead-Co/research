@@ -1,0 +1,16 @@
+[package]
+name = "carestead-research"
+description = "The research code Carestead's share-alike (Tier B) studies run on: the frozen statistics kernel, a TAHOT token reader, a seeded RNG and a sha256 pin check."
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99"
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/Carestead-Co/research"
+
+[dependencies]
+hex  = "0.4.3"
+sha2 = "0.10.9"
+
+[dev-dependencies]
+proptest = "1.12.0"
