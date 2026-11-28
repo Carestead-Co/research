@@ -1,9 +1,12 @@
 # Track B1: parallel lines in full (do the two halves of a poetic line share grammar AND a field of meaning?)
 
-**Status: DRAFT, for the owner's review.** Not yet registered. It becomes a
-registration when the owner accepts it and this file is merged, and only then
-is any byte of the SDBH data fetched. Nothing in it was written after looking
-at SDBH data: what was seen is listed below.
+**Status: pre-registered 2026-11-27.** The owner accepted this design, its
+three defaults included (the most specific domain as the field level, V1's bar
+of 20 of 30, F4's cut at each verse's own 90th centile), on 2026-11-27. It was
+merged before any byte of the SDBH data was fetched, and nothing in it was
+written after looking at SDBH data: what was seen is listed below. A change
+after the first fetch is a dated pre-run amendment below, written before the
+first run, and none may change a bar, a cutoff, a seed or a claim.
 
 Tier B track 1, numbered in this directory's own series (`B1`, `B2`, ...), so
 it cannot collide with Carestead's in-product track numbers. Its registration,
