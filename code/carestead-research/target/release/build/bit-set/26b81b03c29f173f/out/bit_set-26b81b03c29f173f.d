@@ -1,0 +1,8 @@
+/private/tmp/claude-501/-Users-lance-dev-Development-flock-forge--claude-worktrees-web-redesign-remaining-3148cc/b8a68272-1bbc-4000-9466-c8f88f7fce3d/scratchpad/research/code/carestead-research/target/release/build/bit-set/26b81b03c29f173f/out/bit_set-26b81b03c29f173f.d: /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/lib.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/iter.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/set.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/util.rs
+
+/private/tmp/claude-501/-Users-lance-dev-Development-flock-forge--claude-worktrees-web-redesign-remaining-3148cc/b8a68272-1bbc-4000-9466-c8f88f7fce3d/scratchpad/research/code/carestead-research/target/release/build/bit-set/26b81b03c29f173f/out/libbit_set-26b81b03c29f173f.rmeta: /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/lib.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/iter.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/set.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/util.rs
+
+/Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/lib.rs:
+/Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/iter.rs:
+/Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/set.rs:
+/Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bit-set-0.11.1/src/util.rs:

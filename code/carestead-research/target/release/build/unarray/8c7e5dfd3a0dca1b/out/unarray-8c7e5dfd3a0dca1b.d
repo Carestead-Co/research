@@ -1,0 +1,8 @@
+/private/tmp/claude-501/-Users-lance-dev-Development-flock-forge--claude-worktrees-web-redesign-remaining-3148cc/b8a68272-1bbc-4000-9466-c8f88f7fce3d/scratchpad/research/code/carestead-research/target/release/build/unarray/8c7e5dfd3a0dca1b/out/unarray-8c7e5dfd3a0dca1b.d: /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/lib.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/build.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/map.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/from_iter.rs
+
+/private/tmp/claude-501/-Users-lance-dev-Development-flock-forge--claude-worktrees-web-redesign-remaining-3148cc/b8a68272-1bbc-4000-9466-c8f88f7fce3d/scratchpad/research/code/carestead-research/target/release/build/unarray/8c7e5dfd3a0dca1b/out/libunarray-8c7e5dfd3a0dca1b.rmeta: /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/lib.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/build.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/map.rs /Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/from_iter.rs
+
+/Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/lib.rs:
+/Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/build.rs:
+/Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/map.rs:
+/Users/lance_dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unarray-0.1.4/src/from_iter.rs:

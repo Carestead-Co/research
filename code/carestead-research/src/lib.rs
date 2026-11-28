@@ -12,9 +12,13 @@
 //! * [`rng`]: the product's seeded SplitMix64 generator, copied exactly, so a
 //!   study's nulls draw what a registered track's would.
 //! * [`pin`]: refuse an input whose sha256 is not the pinned one.
+//! * [`sdbh`]: the UBS Dictionary of Biblical Hebrew's JSON (track B1).
+//! * [`b1`]: track B1, parallel lines with SDBH's meaning fields.
 
+pub mod b1;
 pub mod books;
 pub mod kernel;
 pub mod pin;
 pub mod rng;
+pub mod sdbh;
 pub mod tahot;
