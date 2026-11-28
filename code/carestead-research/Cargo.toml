@@ -9,8 +9,9 @@ publish = false
 repository = "https://github.com/Carestead-Co/research"
 
 [dependencies]
-hex  = "0.4.3"
+hex = "0.4.3"
 sha2 = "0.10.9"
+serde_json = "=1.0.154"
 
 [dev-dependencies]
 proptest = "1.12.0"
