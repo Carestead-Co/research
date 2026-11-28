@@ -1,6 +1,10 @@
 # Bible research: share-alike tier (CC BY-SA 4.0)
 
-**Closed.** No ShareAlike source has been admitted yet.
+**Open, for one source.** The UBS Dictionary of Biblical Hebrew (SDBH, CC BY-SA
+4.0) was admitted on 2026-11-16, for research only. Its entry joins
+[`manifest.toml`](manifest.toml) with the sha256 measured at its first fetch,
+which waits for its first track's registration to be merged. Registrations
+live in [`registrations/`](registrations/), numbered `B1`, `B2`, ...
 
 When a source is admitted:
 
