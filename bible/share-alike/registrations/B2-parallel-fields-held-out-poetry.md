@@ -36,8 +36,27 @@ B1 measured it (22 of 30); B2 re-runs it and its result is known.
 As B1: SDBH v0.9.4 (the three files pinned in [`../manifest.toml`](../manifest.toml)),
 TAHOT at STEPBible-Data commit `aca7d691414e00b0d669157d98bfd68195e64e1e`
 (the Job-Sng file for the Song, the Isa-Mal file for Lamentations), and
-`code/carestead-research` (B1's module, its join rule unchanged: B1's pre-run
-amendment 1, item 1).
+`code/carestead-research` (B1's module). The join is by position only, by the
+rule below, which is B1's.
+
+## The join rule, stated in full
+
+This is B1's pre-run amendment 1, items 1 and 7, restated so this track
+stands on its own text. SDBH numbers Scripture in the Hebrew versification,
+and its books in canonical order (`001` Genesis). A reference is
+`BBBCCCVVVSSWWW` with an even word number `WWW`; any note marker after the 14
+digits is ignored. Take a Hebrew verse's main TAHOT words (its `L` and `Q`
+rows, else its `R` rows) in TAHOT word order, across English verse
+boundaries. Read each word's morphology codes in order, after the language
+letter, split on `/`, with an empty code (the `//` of a two-word Qere)
+dropped. Skip every code beginning `S` (pronoun, directional and paragogic
+suffixes), and number the rest 1, 2, 3 and on through the Hebrew verse. A
+maqqef-joined word is its own TAHOT row and is numbered like any other. The
+morpheme numbered k names the SDBH senses whose reference is its book, Hebrew
+chapter and verse, and word `2k`. A Strong's number "agrees" with an entry
+when one of the entry's `StrongCodes`, cut to `H` and four digits (`H0835b`
+is `H0835`), equals the token's base Strong's number; `A` codes match
+nothing.
 
 ## Text and units
 

@@ -41,19 +41,40 @@ As B1, plus TAHOT's Jos-Est and Isa-Mal files for the held-out books.
   split at atnach).
 * **Prose:** Ruth, 1 and 2 Chronicles, Ezra, Nehemiah and Esther, every verse
   but those holding any Aramaic morpheme (TAHOT language letter `A`): SDBH is
-  admitted for Hebrew only. Split at atnach. Their embedded poems, if any, are
-  not removed: track 25's list names none in these books, and none is added
-  after the fact.
+  admitted for Hebrew only, and less the verses of the two passages that
+  reproduce a psalm:
+  1 Chr 16:8-36 (Psalms 105:1-15, 96 and 106:1, 47-48) and 2 Chr 6:41-42
+  (Psalm 132:8-10). Track 25's list names no poem in these books, so this is
+  the rule for them: a passage reproducing a psalm is poetry, and is left out
+  of prose (it is not added to poetry either). Split at atnach.
 * B1's grammar profiles, content tokens, score, colliding-id exclusions,
   pools and bootstrap unit, unchanged.
 * **Seed:** 20261129. **Draws, in order:** as B1 (placebo donors poetry then
   prose; 9,999 replicates; then the F2, F3 and F4 bootstraps).
 
+## The join rule, stated in full
+
+This is B1's pre-run amendment 1, items 1 and 7, restated so this track
+stands on its own text. SDBH numbers Scripture in the Hebrew versification,
+and its books in canonical order (`001` Genesis). A reference is
+`BBBCCCVVVSSWWW` with an even word number `WWW`; any note marker after the 14
+digits is ignored. Take a Hebrew verse's main TAHOT words (its `L` and `Q`
+rows, else its `R` rows) in TAHOT word order, across English verse
+boundaries. Read each word's morphology codes in order, after the language
+letter, split on `/`, with an empty code (the `//` of a two-word Qere)
+dropped. Skip every code beginning `S` (pronoun, directional and paragogic
+suffixes), and number the rest 1, 2, 3 and on through the Hebrew verse. A
+maqqef-joined word is its own TAHOT row and is numbered like any other. The
+morpheme numbered k names the SDBH senses whose reference is its book, Hebrew
+chapter and verse, and word `2k`. A Strong's number "agrees" with an entry
+when one of the entry's `StrongCodes`, cut to `H` and four digits (`H0835b`
+is `H0835`), equals the token's base Strong's number; `A` codes match
+nothing.
+
 ## The join (the change from B1)
 
-A content token joins when B1's position rule (B1 amendment 1, item 1) names
-a sense AND that sense's entry lists the token's base Strong's number (cut to
-`H` and four digits, B1 amendment 1, item 7). A position that names several
+A content token joins when the position rule below names a sense AND that
+sense's entry agrees with the token's Strong's number, as defined below. A position that names several
 senses keeps those whose entry agrees. A token with no agreeing sense has no
 field. Everything else about fields is B1's.
 
