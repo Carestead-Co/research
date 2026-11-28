@@ -1,4 +1,44 @@
-# ShareAlike sources admitted to this tier, one [[dataset]] per source.
-# Empty: none has been admitted yet. Each entry names: id, licence (as the
-# publisher states it), url, sha256, the admitting decision, and, for an NC
-# source, the file holding the licensor's written permission.
+# ShareAlike sources admitted to this tier, one [[dataset]] per file.
+# Each entry names: id, licence (as the publisher states it), url, sha256, the
+# admitting decision, and, for an NC source, the file holding the licensor's
+# written permission. A study reads a file only through
+# carestead_research::pin, against the sha256 here.
+
+# The UBS Dictionary of Biblical Hebrew (adapted from SDBH), v0.9.4, at
+# ubsicap/ubs-open-license commit a15a96cfaa4ca18a6c0339016645ba1e534db3c8.
+# Admitted 2026-11-16 by Carestead's owner, for research only, Hebrew and
+# English only. Fetched 2026-11-27, after track B1's registration merged; each
+# file's size and git blob hash matched the commit's tree. Never committed.
+
+[[dataset]]
+id          = "sdbh-dictionary-en"
+description = "UBS Dictionary of Biblical Hebrew v0.9.4, English: entries, senses, glosses, definitions, references and domains"
+url         = "https://raw.githubusercontent.com/ubsicap/ubs-open-license/a15a96cfaa4ca18a6c0339016645ba1e534db3c8/dictionaries/hebrew/JSON/UBSHebrewDic-v0.9.4-en.JSON"
+sha256      = "28d0b53a17240b6225201c4cadcb82718c2761efab309d045018f764cf618217"
+bytes       = 25244742
+licence     = "Creative Commons Attribution-ShareAlike 4.0 International License"
+attribution = "UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2023 United Bible Societies."
+admitted    = "2026-11-16, Carestead's owner (Tier B admission ruling, option 1a)"
+tracks      = ["B1"]
+
+[[dataset]]
+id          = "sdbh-lexical-domains-en"
+description = "UBS Dictionary of Biblical Hebrew v0.9.4, English: the lexical domain list"
+url         = "https://raw.githubusercontent.com/ubsicap/ubs-open-license/a15a96cfaa4ca18a6c0339016645ba1e534db3c8/dictionaries/hebrew/JSON/UBSHebrewDicLexicalDomains-v0.9.4-en.JSON"
+sha256      = "b5b4eb96bb089fb1b98108e168e37297d0f63130940880e820acdb48f1c516e6"
+bytes       = 114597
+licence     = "Creative Commons Attribution-ShareAlike 4.0 International License"
+attribution = "UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2023 United Bible Societies."
+admitted    = "2026-11-16, Carestead's owner (Tier B admission ruling, option 1a)"
+tracks      = ["B1"]
+
+[[dataset]]
+id          = "sdbh-contextual-domains-en"
+description = "UBS Dictionary of Biblical Hebrew v0.9.4, English: the contextual domain list"
+url         = "https://raw.githubusercontent.com/ubsicap/ubs-open-license/a15a96cfaa4ca18a6c0339016645ba1e534db3c8/dictionaries/hebrew/JSON/UBSHebrewDicContextualDomains-v0.9.4-en.JSON"
+sha256      = "db82e313dc3d70bb7093068318d567a4d337e65d8711841f8a436f915c587ec7"
+bytes       = 59010
+licence     = "Creative Commons Attribution-ShareAlike 4.0 International License"
+attribution = "UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2023 United Bible Societies."
+admitted    = "2026-11-16, Carestead's owner (Tier B admission ruling, option 1a)"
+tracks      = ["B1"]
