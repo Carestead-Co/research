@@ -7,7 +7,10 @@ fetch (2026-11-27), after its first track's registration merged. Registrations
 live in [`registrations/`](registrations/), numbered `B1`, `B2`, ..., and
 result notes in [`results/`](results/). B1 (parallel lines with SDBH's
 fields) ran on 2026-11-27 and failed validation: prose's join to SDBH was
-88.3%, under its 90% bar, so its claims are not read.
+88.3%, under its 90% bar, so its claims are not read. Its two follow-ups
+ran the same day on held-out books and also failed validation: B2 (poetry
+only) joined 88.7%, under 90%, and B3 (position and Strong's agreed) joined
+poetry at 72.4%, under 75%.
 
 When a source is admitted:
 

@@ -1,6 +1,9 @@
 # Track B3: parallel fields with an agreed join and a coverage bar, on held-out books
 
-**Status: pre-registered 2026-11-27.** The owner accepted this design and its defaults on 2026-11-27; merging it is the registration.
+**Status: run 2026-11-27, V FAILED (V0': poetry's agreed join was 72.4% of
+content tokens, bar 75%), so F1 to F4 are not read.** Result:
+[`../results/B3-parallel-fields-agreed-join-2026-11-27.md`](../results/B3-parallel-fields-agreed-join-2026-11-27.md).
+Pre-registered 2026-11-27 (owner accepted defaults); the text below is the registration as merged, true when written, before any held-out byte was read.
 No byte of the held-out books' TAHOT or SDBH data has been read. After the
 merge, a change is a dated pre-run amendment, written before the first run,
 and none may change a bar, a cutoff, a seed or a claim.
