@@ -1,6 +1,9 @@
 # Track B2: parallel fields in held-out poetry (Song of Songs and Lamentations, poetry only)
 
-**Status: pre-registered 2026-11-27.** The owner accepted this design and its defaults on 2026-11-27; merging it is the registration.
+**Status: run 2026-11-27, V FAILED (V0: the held-out poetry joined 88.7% of
+content tokens, bar 90%), so F1, F3 and F4' are not read.** Result:
+[`../results/B2-parallel-fields-held-out-poetry-2026-11-27.md`](../results/B2-parallel-fields-held-out-poetry-2026-11-27.md).
+Pre-registered 2026-11-27 (owner accepted defaults); the text below is the registration as merged, true when written, before any held-out byte was read.
 No byte of the held-out books' TAHOT or SDBH data has been read. After the
 merge, a change is a dated pre-run amendment, written before the first run,
 and none may change a bar, a cutoff, a seed or a claim.

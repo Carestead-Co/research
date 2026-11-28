@@ -460,8 +460,12 @@ impl Interner {
 pub struct Tok {
     /// Interned base Strong's number.
     pub lemma: u32,
-    /// The SDBH senses its position names (empty: not joined).
+    /// The SDBH senses it joins (empty: not joined): every sense its
+    /// position names, or under an agreed join (track B3) those whose entry
+    /// lists its Strong's number.
     pub senses: Vec<u32>,
+    /// Every sense its position names, whatever the join.
+    pub pos_senses: Vec<u32>,
     /// Whether a joined sense's entry lists the token's Strong's number.
     pub agrees: bool,
     pub book: usize,
@@ -522,21 +526,54 @@ pub struct Built {
     pub morphemes: usize,
     pub unknown_codes: usize,
     pub mismatched_words: usize,
+    /// Verses of a group left out because they hold an Aramaic morpheme.
+    pub aramaic: usize,
 }
+
+/// What a track's build reads differently from B1's.
+#[derive(Debug, Clone, Copy)]
+pub struct BuildCfg {
+    /// A verse's group.
+    pub group: fn(&str, u16, u16) -> Option<Group>,
+    /// Leave out a verse holding any Aramaic morpheme.
+    pub hebrew_only: bool,
+    /// Join only senses whose entry lists the token's Strong's number.
+    pub agreed: bool,
+}
+
+/// B1's build.
+pub const B1_BUILD: BuildCfg = BuildCfg {
+    group,
+    hebrew_only: false,
+    agreed: false,
+};
 
 /// Build the units of both groups, in text order.
 pub fn build(verses: &BTreeMap<VerseKey, Vec<HWord>>, dict: &Dictionary) -> Built {
+    build_with(verses, dict, &B1_BUILD)
+}
+
+/// [`build`] under another track's [`BuildCfg`].
+pub fn build_with(
+    verses: &BTreeMap<VerseKey, Vec<HWord>>,
+    dict: &Dictionary,
+    cfg: &BuildCfg,
+) -> Built {
     let pos = positions(verses);
     let mut out = Built::default();
     let mut halves = Vec::new();
     let mut feature_ids: Vec<(Vec<u32>, Vec<u32>)> = Vec::new();
     for (key, ws) in verses {
         let osis = books::BOOKS[key.0].1;
-        let Some(g) = group(osis, key.1, key.2) else {
+        let Some(g) = (cfg.group)(osis, key.1, key.2) else {
             continue;
         };
         let e = out.verses.entry(g).or_default();
         e.0 += 1;
+        if cfg.hebrew_only && ws.iter().any(|w| w.morph.starts_with('A')) {
+            out.aramaic += 1;
+            continue;
+        }
         let poetic = is_poetic(osis, key.1, key.2);
         let raw: Vec<&str> = ws.iter().map(|w| w.raw.as_str()).collect();
         let accents: Vec<Option<Accent>> = if poetic {
@@ -571,7 +608,7 @@ pub fn build(verses: &BTreeMap<VerseKey, Vec<HWord>>, dict: &Dictionary) -> Buil
         let mut feats: Vec<Vec<u32>> = Vec::with_capacity(ws.len());
         let mut toks: Vec<Vec<u32>> = Vec::with_capacity(ws.len());
         for (w, wp) in ws.iter().zip(ps) {
-            let (f, t) = read_word(w, wp, key, g, dict, &mut out);
+            let (f, t) = read_word(w, wp, key, g, dict, cfg.agreed, &mut out);
             feats.push(f);
             toks.push(t);
         }
@@ -618,6 +655,7 @@ fn read_word(
     key: VerseKey,
     g: Group,
     dict: &Dictionary,
+    agreed: bool,
     out: &mut Built,
 ) -> (Vec<u32>, Vec<u32>) {
     let cs = codes(&w.morph);
@@ -649,7 +687,7 @@ fn read_word(
         let Some(l) = tag_base(bare) else {
             continue;
         };
-        let senses: Vec<u32> = wp
+        let pos_senses: Vec<u32> = wp
             .get(k)
             .copied()
             .flatten()
@@ -658,14 +696,21 @@ fn read_word(
                 dict.at.get(&(book, w.source.0, w.source.1, p)).cloned()
             })
             .unwrap_or_default();
-        let agrees = senses.iter().any(|s| {
+        let agree = |s: &u32| {
             let e = &dict.entries[dict.senses[*s as usize].entry as usize];
             e.strongs.contains(&l)
-        });
+        };
+        let agrees = pos_senses.iter().any(agree);
+        let senses: Vec<u32> = if agreed {
+            pos_senses.iter().copied().filter(agree).collect()
+        } else {
+            pos_senses.clone()
+        };
         let id = u32::try_from(out.toks.len()).unwrap_or(u32::MAX);
         out.toks.push(Tok {
             lemma: out.lemmas.id(&l),
             senses,
+            pos_senses,
             agrees,
             book: key.0,
             group: g,
@@ -686,11 +731,14 @@ pub enum Mode {
     WithSource,
     /// Every sense of the joined entries, at the registered level.
     Lemma,
+    /// B1's position-only join, at the registered level (track B3's D2).
+    PositionJoin,
 }
 
 impl Mode {
-    fn name(self) -> String {
+    pub fn name(self) -> String {
         match self {
+            Self::PositionJoin => "position-only join (B1's)".into(),
             Self::Full => "registered (full code)".into(),
             Self::Cut(n) => format!("codes cut to {n} digits"),
             Self::WithSource => "with DomainSourceCode".into(),
@@ -705,7 +753,11 @@ pub fn fields(built: &Built, dict: &Dictionary, mode: Mode, codes: &mut Interner
         .toks
         .iter()
         .map(|t| {
-            let mut senses: Vec<u32> = t.senses.clone();
+            let mut senses: Vec<u32> = if mode == Mode::PositionJoin {
+                t.pos_senses.clone()
+            } else {
+                t.senses.clone()
+            };
             if mode == Mode::Lemma {
                 let entries: BTreeSet<u32> = t
                     .senses
@@ -740,7 +792,7 @@ pub fn fields(built: &Built, dict: &Dictionary, mode: Mode, codes: &mut Interner
         .collect()
 }
 
-fn meet(a: &[u32], b: &[u32]) -> bool {
+pub(crate) fn meet(a: &[u32], b: &[u32]) -> bool {
     let (mut i, mut j) = (0, 0);
     while i < a.len() && j < b.len() {
         match a[i].cmp(&b[j]) {
@@ -817,9 +869,19 @@ pub fn pools(units: &[Unit]) -> (Vec<Vec<u32>>, usize) {
 pub fn replay(
     orders: &[Vec<usize>; 2],
     pools: &[Vec<u32>],
+    on: impl FnMut(Option<usize>, usize, usize),
+) -> Rng {
+    replay_seeded(SEED, orders, pools, on)
+}
+
+/// [`replay`] from another track's seed.
+pub fn replay_seeded(
+    seed: u64,
+    orders: &[Vec<usize>; 2],
+    pools: &[Vec<u32>],
     mut on: impl FnMut(Option<usize>, usize, usize),
 ) -> Rng {
-    let mut rng = Rng::new(SEED);
+    let mut rng = Rng::new(seed);
     for order in orders {
         for &i in order {
             let k = rng.below(pools[i].len());
@@ -844,14 +906,14 @@ pub fn p_value(reached: usize) -> f64 {
 }
 
 #[allow(clippy::cast_precision_loss)]
-fn nf(n: usize) -> f64 {
+pub(crate) fn nf(n: usize) -> f64 {
     n as f64
 }
 
 /// A chapter bootstrap: every replicate resamples each listed group's
 /// chapters with replacement to its own count (the groups in order) and asks
 /// `wrong` of the resampled `(numerator, denominator)` sums.
-fn bootstrap(
+pub(crate) fn bootstrap(
     chaps: &[&[(f64, f64)]],
     rng: &mut Rng,
     wrong: impl Fn(&[(f64, f64)]) -> bool,
@@ -876,7 +938,7 @@ fn bootstrap(
 }
 
 /// One verse's donor values, with repeats: `count[k]` copies of `value[k]`.
-fn expand(values: impl Iterator<Item = f64>, count: &[u16]) -> Vec<f64> {
+pub(crate) fn expand(values: impl Iterator<Item = f64>, count: &[u16]) -> Vec<f64> {
     let mut out = Vec::with_capacity(REPLICATES);
     for (v, c) in values.zip(count) {
         out.extend(std::iter::repeat_n(v, usize::from(*c)));
@@ -884,7 +946,7 @@ fn expand(values: impl Iterator<Item = f64>, count: &[u16]) -> Vec<f64> {
     out
 }
 
-fn ratio(n: f64, d: f64) -> f64 {
+pub(crate) fn ratio(n: f64, d: f64) -> f64 {
     if d == 0.0 {
         f64::NAN
     } else {
@@ -892,7 +954,7 @@ fn ratio(n: f64, d: f64) -> f64 {
     }
 }
 
-fn f3(x: f64) -> String {
+pub(crate) fn f3(x: f64) -> String {
     if x.is_nan() {
         "n/a".into()
     } else {
@@ -900,7 +962,7 @@ fn f3(x: f64) -> String {
     }
 }
 
-fn f4(x: f64) -> String {
+pub(crate) fn f4(x: f64) -> String {
     if x.is_nan() {
         "n/a".into()
     } else {
@@ -908,7 +970,7 @@ fn f4(x: f64) -> String {
     }
 }
 
-fn pct(n: usize, d: usize) -> String {
+pub(crate) fn pct(n: usize, d: usize) -> String {
     format!("{:.1}%", 100.0 * ratio(nf(n), nf(d)))
 }
 
