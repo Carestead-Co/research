@@ -1,6 +1,9 @@
 # Track B1: parallel lines in full (do the two halves of a poetic line share grammar AND a field of meaning?)
 
-**Status: pre-registered 2026-11-27.** The owner accepted this design, its
+**Status: run 2026-11-27, V FAILED (V0: prose joined 88.3% of content
+tokens, bar 90%), so F1 to F4 are not read.** Result:
+[`../results/B1-parallel-fields-2026-11-27.md`](../results/B1-parallel-fields-2026-11-27.md).
+Pre-registered 2026-11-27. The owner accepted this design, its
 three defaults included (the most specific domain as the field level, V1's bar
 of 20 of 30, F4's cut at each verse's own 90th centile), on 2026-11-27. It was
 merged before any byte of the SDBH data was fetched, and nothing in it was

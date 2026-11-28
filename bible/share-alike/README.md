@@ -4,7 +4,10 @@
 4.0) was admitted on 2026-11-16, for research only. Its three files are
 pinned in [`manifest.toml`](manifest.toml) by the sha256 measured at the first
 fetch (2026-11-27), after its first track's registration merged. Registrations
-live in [`registrations/`](registrations/), numbered `B1`, `B2`, ...
+live in [`registrations/`](registrations/), numbered `B1`, `B2`, ..., and
+result notes in [`results/`](results/). B1 (parallel lines with SDBH's
+fields) ran on 2026-11-27 and failed validation: prose's join to SDBH was
+88.3%, under its 90% bar, so its claims are not read.
 
 When a source is admitted:
 
