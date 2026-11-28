@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: Apache-2.0
+//! The research code Carestead's share-alike (Tier B) studies run on.
+//!
+//! Carestead's own research tracks run inside its commercial product
+//! repository, whose binaries refuse every licence but public domain and
+//! CC BY 4.0 by design. A study over a ShareAlike source runs here instead, on
+//! this crate, so nothing it reads or writes ever passes through the product.
+//!
+//! * [`kernel::v1`]: the statistics, the parallel map and the report. Frozen:
+//!   a change is a `v2` beside it.
+//! * [`tahot`]: STEPBible's TAHOT Hebrew, one token per morpheme, no English.
+//! * [`rng`]: the product's seeded SplitMix64 generator, copied exactly, so a
+//!   study's nulls draw what a registered track's would.
+//! * [`pin`]: refuse an input whose sha256 is not the pinned one.
+
+pub mod books;
+pub mod kernel;
+pub mod pin;
+pub mod rng;
+pub mod tahot;
