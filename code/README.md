@@ -17,7 +17,7 @@ under CC BY-SA 4.0.
 | `kernel::v1` | Statistics (mean, quantile, Wilson interval, Cohen's kappa, Holm), a deterministic parallel map, and the Markdown report | The product's `research/scripture/src/kernel/v1.rs` at commit `33f04d8d5`, with only the SPDX line changed. A test holds its bytes, and its body's hash to the product's. It is frozen: a change is a `v2`. |
 | `tahot` | STEPBible TAHOT Hebrew, one token per morpheme, with every English column dropped | The product's `tokens.rs` and `strongs::row_ref`, less the TAGNT reader |
 | `books` | USFM book ids to OSIS codes | The product's `books.rs` |
-| `rng` | A seeded SplitMix64 generator, with an unbiased bounded draw and a shuffle | New |
+| `rng` | The seeded SplitMix64 generator the research tracks draw from: `next_u64`, `below` (one draw per call), `advance`, `shuffle` | The product's `flock_core::scripture_connections::eval::Rng`, copied exactly, with its reference-vector tests |
 | `pin` | Refuse an input whose sha256 is not the pinned one | New |
 
 It reads no data by itself: a study fetches each input named in its

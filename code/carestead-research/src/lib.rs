@@ -9,7 +9,8 @@
 //! * [`kernel::v1`]: the statistics, the parallel map and the report. Frozen:
 //!   a change is a `v2` beside it.
 //! * [`tahot`]: STEPBible's TAHOT Hebrew, one token per morpheme, no English.
-//! * [`rng`]: a seeded SplitMix64 generator, so every null is reproducible.
+//! * [`rng`]: the product's seeded SplitMix64 generator, copied exactly, so a
+//!   study's nulls draw what a registered track's would.
 //! * [`pin`]: refuse an input whose sha256 is not the pinned one.
 
 pub mod books;
