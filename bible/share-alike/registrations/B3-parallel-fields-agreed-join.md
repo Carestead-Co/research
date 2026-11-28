@@ -1,6 +1,6 @@
 # Track B3: parallel fields with an agreed join and a coverage bar, on held-out books
 
-**Status: DRAFT, for the owner's review.** Merging it is the registration.
+**Status: pre-registered 2026-11-27.** The owner accepted this design and its defaults on 2026-11-27; merging it is the registration.
 No byte of the held-out books' TAHOT or SDBH data has been read. After the
 merge, a change is a dated pre-run amendment, written before the first run,
 and none may change a bar, a cutoff, a seed or a claim.

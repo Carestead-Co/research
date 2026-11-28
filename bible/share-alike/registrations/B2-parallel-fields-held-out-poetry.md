@@ -1,6 +1,6 @@
 # Track B2: parallel fields in held-out poetry (Song of Songs and Lamentations, poetry only)
 
-**Status: DRAFT, for the owner's review.** Merging it is the registration.
+**Status: pre-registered 2026-11-27.** The owner accepted this design and its defaults on 2026-11-27; merging it is the registration.
 No byte of the held-out books' TAHOT or SDBH data has been read. After the
 merge, a change is a dated pre-run amendment, written before the first run,
 and none may change a bar, a cutoff, a seed or a claim.
