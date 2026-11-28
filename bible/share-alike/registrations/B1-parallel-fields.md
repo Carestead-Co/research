@@ -1,6 +1,9 @@
 # Track B1: parallel lines in full (do the two halves of a poetic line share grammar AND a field of meaning?)
 
-**Status: pre-registered 2026-11-27.** The owner accepted this design, its
+**Status: run 2026-11-27, V FAILED (V0: prose joined 88.3% of content
+tokens, bar 90%), so F1 to F4 are not read.** Result:
+[`../results/B1-parallel-fields-2026-11-27.md`](../results/B1-parallel-fields-2026-11-27.md).
+Pre-registered 2026-11-27. The owner accepted this design, its
 three defaults included (the most specific domain as the field level, V1's bar
 of 20 of 30, F4's cut at each verse's own 90th centile), on 2026-11-27. It was
 merged before any byte of the SDBH data was fetched, and nothing in it was
@@ -215,3 +218,58 @@ Societies, 2023. Adapted from Semantic Dictionary of Biblical Hebrew ©
 TAHOT, CC BY 4.0. It quotes aggregates, domain names and Strong's numbers,
 never SDBH's definitions, glosses or footnotes, and never the modern
 translations SDBH cites.
+
+## Pre-run amendment 1 (2026-11-27, after the first fetch, before the first run)
+
+Written after reading SDBH's structure and before any statistic of this track
+was computed. It changes no bar, cutoff, seed or claim. What was read, and
+only this: the JSON field names; the shape of every reference (all 291,411
+are 14 digits `BBBCCCVVVSSWWW`, with a note marker (`{N:...}`, once `!{N:...}`) after 2,814 of
+them, the segment `SS` is `00` in every one, and `WWW` is even in every one);
+the length of every domain code; which list each code is in; and the entries
+and domains of the references in four verses (Gen 1:1, Ps 1:1, Ps 3:1, Ps
+3:2), read beside their TAHOT words to find the numbering. No join rate, field
+score or pair was computed.
+
+1. **The join rule.** SDBH numbers Scripture in the Hebrew versification (Ps
+   3:1 is the title) and its books in TAHOT's canonical order (`001` Genesis,
+   `019` Psalms). Within a Hebrew verse, SDBH counts every prefix (conjunction,
+   preposition, article) and every stem as one word, and does not count a
+   suffix (pronoun, directional or paragogic): in Gen 1:1 `בְּ` is 2,
+   `רֵאשִׁית` 4, `הַ` 12 and `שָּׁמַיִם` 14; in Ps 3:2 `צָרָי` is 8 and the
+   next word 10. So the rule, fixed here: take a Hebrew verse's main TAHOT
+   words (TAHOT's `L`/`Q` rows, else its `R` rows, as track 36 read them) in
+   word order, read each word's morphology codes in order, skip every code
+   beginning `S`, and number the rest 1, 2, 3 ... through the verse; the
+   morpheme numbered k joins the SDBH sense whose reference is this book,
+   Hebrew chapter and verse, and word `2k` (the note marker is ignored). A
+   position two senses both name gives the token the union of their fields.
+   The join is by position only, as registered; whether the joined entry's
+   Strong's numbers include the token's is printed in D5, deciding nothing.
+2. **A field is a sense's `LEXDomains` `DomainCode`, at its full length.**
+   Codes are hierarchical in three-digit steps (lengths 3 to 15), so the
+   registered level is each listed code as written, and the coarser switches
+   in D2 cut every code to at most 3, 6, 9 and 12 digits. A listed domain's
+   `DomainSourceCode` (5,428 of them, the domain a sense was derived from) is
+   not a field; adding it is one more D2 switch.
+3. **D3 cannot be computed.** No sense in v0.9.4 carries a contextual domain
+   (`CONMeanings` and `LEXCoreDomains` are empty in every entry, and the
+   contextual list's entries are empty), so D3 is reported as not available.
+4. **The 90th centile** of a verse's donor values is `kernel::v1::quantile`
+   at 0.9 over its 9,999 donor draws, with repeats (type 7), and "exceeds" is
+   strictly greater. A prose adjacent line (A of v, B of v+1) is judged
+   against verse v's donor draws, which are the same mismatched-halves draws
+   for A of v.
+5. **The same donor serves both measures.** Each replicate draws one donor per
+   verse, and that donor's B half gives both the grammar and the field score,
+   so F1 and F4 read one null. The D2 switches replay the same draws (the same
+   seed and pools) under the switched fields.
+6. **Bootstrap units.** A group's chapters are those holding at least one of
+   its cleanly split verses that is not left out. A chapter with no pair a
+   claim reads contributes zero to both sums. A replicate whose statistic is
+   not defined (an empty denominator) counts as on the wrong side.
+7. **Lemmas and V1.** A token's lemma is track 36's, its base Strong's
+   number. An SDBH entry matches a Strong's number when one of its
+   `StrongCodes`, cut to `H` and four digits, equals it (`H0835b` is
+   `H0835`); `A` codes are Aramaic and match nothing. V1 reads every sense of
+   every matching entry.
