@@ -94,6 +94,13 @@ group).
   even word numbers and separately counted joined words to TAHOT's
   `#word.morpheme` ids by one fixed rule, written with the code and printed in
   the report.
+* **Verses the join cannot key.** Where one English verse is built from two
+  Hebrew verses, TAHOT restarts its word numbers in the second, so two tokens
+  share an id (`Rows::check_unique` refuses them) and a word position cannot
+  name one word. Every such verse is left out of every statistic, grammar
+  included, and listed with its count in D5. In the prose books these include
+  Num 26:1, 1 Sam 20:42, 1 Kgs 18:33, 20:2, 22:22 and 22:43; the run finds and
+  prints the full list from the ids themselves.
 * **A token's fields** are the lexical domains of its sense. **The registered
   level is the most specific domain the sense lists.** If domain codes are
   hierarchical, each coarser level is a switch: printed, deciding nothing.
@@ -160,8 +167,14 @@ compared with 0.001.
   share of its verses that are parallel. Poetry's parallel share exceeds the
   share among prose's adjacent lines (A of v with B of v+1, v+1 in the same
   chapter, both splitting cleanly, with donors drawn the same way): chapter
-  bootstrap of the difference. This is the lens as stated. If F4 fails with V
-  passing, the "wrong if" holds.
+  bootstrap of the difference. This is the lens as stated.
+
+**Reading a failure.** A claim that misses its bar is **not shown**, and
+nothing more: a Holm-adjusted p above 0.001 is not evidence for the opposite.
+The lens's "wrong if" is recorded as **holding** only when V passes and
+poetry's parallel share is at or below the prose adjacent-line share (F4's
+difference at or below 0). When F4's difference is above 0 but misses the bar,
+the result is "not shown, wrong-if not shown either".
 
 ## Descriptive (decides nothing)
 
@@ -173,7 +186,8 @@ compared with 0.001.
 * D3: F1 and F2 on contextual domains instead of lexical ones.
 * D4: per poetic book: verses, mean real field score, expected, lift, parallel
   share.
-* D5: V0's join, by group and by book; the tokens left without a field.
+* D5: V0's join, by group and by book; the tokens left without a field; and
+  the verses left out because their ids collide.
 * D6: the 20 field pairs firing most often across poetry's real halves, by
   domain, with each pair's lemma Strong's numbers. No SDBH definition or
   gloss text is reproduced, only domain names and counts.
