@@ -156,26 +156,28 @@ either:
 Each pair gives the offset y + n. V3 requires every pair of the king to give
 the same offset, and then palû n is year offset - n.
 
-**R4, reigns.** Years are BC, so they count down: a larger number is earlier. A
-king's reign runs from his accession year down to the year before his
-successor's accession:
+**R4, reigns.** Years are BC, so they count down: a larger number is earlier.
+The year the throne changes hands belongs to **both** reigns. A king's reign
+runs from his accession year down to his successor's accession year,
+inclusive at both ends:
 
 * the accession is a Chronicle year line with `kussû` + `ašābu` (sat on the
   throne) naming him;
 * or the Chronicle has a sub-line `N šattu <king>` (N years) under the year
   line for year E, which gives the reign E + N - 1 down to E;
 * a bound neither gives comes from the neighbouring king, in this order:
-  * the upper bound is the year the previous king's reign ends by his own
-    `N šattu` note (the throne can change hands within that year);
-  * failing that, it is the year after the previous king's last eponym year;
+  * the upper bound is the last year of the previous king's reign by his own
+    `N šattu` note;
+  * failing that, it is the previous king's last eponym year (he was king
+    then, and the throne can have changed hands that year);
   * the lower bound is taken the same way from the next king: his accession
-    or his `N šattu` span, then the year before his first eponym year.
+    or the first year of his `N šattu` span, then his first eponym year.
 
   A king's eponym year is a List year line whose name is an RN.
-* An eponym-year fallback can sit years inside the true reign, so it only
-  ever widens a bracket. The report names, for each event placed by R4, which
-  kind of bound each end came from. A claim that is consistent only because
-  of a fallback bound says so.
+* Sharing the succession year, and the eponym-year fallback, only ever widen
+  a bracket. A fallback bound can sit years inside the true reign. The report
+  names, for each event placed by R4, which kind of bound each end came from.
+  A claim that is consistent only because of a fallback bound says so.
 
 An event with no R2 or R3 date is placed in its king's reign. A summary
 inscription or tribute list is always placed by R4 (see the counter-readings).

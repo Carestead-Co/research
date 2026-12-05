@@ -7,8 +7,9 @@ The data behind <https://research.carestead.co/bible>.
   Bible, Brenton's Septuagint, STEPBible's tagged texts, and INTF
   transcriptions that state CC BY 4.0).
 * [`share-alike/`](share-alike/): CC BY-SA 4.0. Data built from a ShareAlike
-  source, each admitted by name. One is admitted so far: the UBS Dictionary of
-  Biblical Hebrew (SDBH), for track B1.
+  source, each admitted by name. Two are admitted so far: the UBS Dictionary
+  of Biblical Hebrew (SDBH), for tracks B1-B3, and ORACC's Assyrian corpora
+  (SAAo's eponym lists, RIAo and RINAP), for track B4.
 
 ## The rule between the two
 

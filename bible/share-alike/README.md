@@ -18,7 +18,10 @@ When a source is admitted:
 
 * it is added to [`manifest.toml`](manifest.toml) by name, with its licence
   as the publisher states it, its URL and its sha256;
-* everything built from it here is CC BY-SA 4.0 and credits it;
+* everything built from it here is CC BY-SA 4.0 and credits it. A source
+  under CC BY-SA 3.0 (ORACC's project pages) allows this: section 4(b) of
+  that licence lets an adaptation be distributed under a later version with
+  the same licence elements;
 * a non-commercial (NC) source also needs the licensor's written permission,
   filed in this directory next to the data it covers.
 
