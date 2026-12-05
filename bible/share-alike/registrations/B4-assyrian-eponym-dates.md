@@ -372,3 +372,24 @@ they can only widen a result, never narrow it.
 * The fall of Nineveh (612).
 * Any year before 910 or after the list's last year line.
 * Any reading of Kings' theology or of the book of Jonah.
+
+## Pre-run amendment 1 (2026-12-05, written before the first run)
+
+This records how the track is run. It changes no rule, bar or claim.
+
+* **The code:** `code/carestead-research/src/oracc.rs` (reads ORACC's JSON
+  as lines of lemmas), `src/b4.rs` (R1-R5, V1-V3, E1-E7, C1-C6, D1-D3) and
+  `src/bin/b4.rs`. Its unit tests use synthetic lines only.
+* **The command:** `b4 ~/research-assets-tier-b/oracc/2026-12-05`. It checks
+  the five bundles against the manifest's sha256, and each of the 802 files
+  it reads against `b4-files.tsv`, before reading anything.
+* **No rule had been applied to the real data** when this was written.
+
+## Completion (2026-12-05)
+
+**No-answer: the answer was not computed.** The run passed V1 (262 of 262
+year lines), then failed V2: 693 of 730 found pairs agreed (94.9%), under
+the 95% bar, on the registered 746 candidates. So no claim is read. A first
+run's code diverged from the registration in eight places; it was corrected
+and re-run with the same outcome (see the result). Result:
+[`../results/B4-assyrian-eponym-dates-2026-12-05.md`](../results/B4-assyrian-eponym-dates-2026-12-05.md).
