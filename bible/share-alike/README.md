@@ -18,7 +18,10 @@ four project JSON archives, pinned in [`manifest.toml`](manifest.toml), plus
 the four subproject archives that hold the royal inscriptions' texts (RIAo
 ria5, RINAP 1-3), pinned for track
 [B4](registrations/B4-assyrian-eponym-dates.md), which reads SAAS 2 and those
-four. Their web pages state CC BY-SA 3.0 and each archive's
+four. B4 ran on 2026-12-05 and failed validation (manuscript agreement
+94.9%, bar 95%); its follow-up
+[B5](registrations/B5-assyrian-eponym-dates-split.md) checks each
+manuscript family against its own composite. Their web pages state CC BY-SA 3.0 and each archive's
 `metadata.json` states CC0; the stricter statement governs here until the
 owner rules otherwise.
 
