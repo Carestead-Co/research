@@ -76,7 +76,7 @@ bytes       = 1540914
 licence     = "CC BY-SA 3.0 (project web pages); CC0 (the archive's metadata.json)"
 attribution = "A. R. Millard, The Eponyms of the Assyrian Empire 910-612 B.C. (SAAS 2), in State Archives of Assyria online (SAAo), Oracc."
 admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
-tracks      = []
+tracks      = ["B4"]
 
 [[dataset]]
 id          = "oracc-riao-json"
@@ -99,6 +99,56 @@ licence     = "CC BY-SA 3.0 (project web pages); CC0 (the archive's metadata.jso
 attribution = "Royal Inscriptions of the Neo-Assyrian Period (RINAP), Oracc, the Open Richly Annotated Cuneiform Corpus."
 admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
 tracks      = []
+
+# The four ORACC subproject archives that hold the royal inscriptions' texts
+# (the RIAo and RINAP project archives above hold catalogues and indexes
+# only; SAAS 2 above holds the eponym texts B4 counts). Fetched
+# 2026-12-05 for track B4 to ~/research-assets-tier-b/oracc/2026-12-05/;
+# never committed. Licence as above.
+
+[[dataset]]
+id          = "oracc-riao-ria5-json"
+description = "RIAo ria5 subproject JSON archive: royal inscriptions of Shalmaneser III to Assur-nerari V (858-745 BC), with the texts"
+url         = "https://oracc.museum.upenn.edu/json/riao-ria5.zip"
+sha256      = "360910d056d94b49c6d37fdbe8e06b8593b9d2011a892e36503c29e7449e933f"
+bytes       = 5797230
+licence     = "CC BY-SA 3.0 (project web pages); CC0 (the archive's metadata.json)"
+attribution = "Royal Inscriptions of Assyria online (RIAo), Oracc, the Open Richly Annotated Cuneiform Corpus."
+admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
+tracks      = ["B4"]
+
+[[dataset]]
+id          = "oracc-rinap-rinap1-json"
+description = "RINAP 1 subproject JSON archive: royal inscriptions of Tiglath-pileser III and Shalmaneser V, with the texts"
+url         = "https://oracc.museum.upenn.edu/json/rinap-rinap1.zip"
+sha256      = "0c3c9f23002e0fed22b6498a898bb1199968be30760d244fdb8e0c3ed877c124"
+bytes       = 3331378
+licence     = "CC BY-SA 3.0 (project web pages); CC0 (the archive's metadata.json)"
+attribution = "Royal Inscriptions of the Neo-Assyrian Period (RINAP), Oracc, the Open Richly Annotated Cuneiform Corpus."
+admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
+tracks      = ["B4"]
+
+[[dataset]]
+id          = "oracc-rinap-rinap2-json"
+description = "RINAP 2 subproject JSON archive: royal inscriptions of Sargon II, with the texts"
+url         = "https://oracc.museum.upenn.edu/json/rinap-rinap2.zip"
+sha256      = "fc753e90bb736479354bdc80ccf013053585786cd5755e6fc6ef8fd6838cf2b1"
+bytes       = 10716938
+licence     = "CC BY-SA 3.0 (project web pages); CC0 (the archive's metadata.json)"
+attribution = "Royal Inscriptions of the Neo-Assyrian Period (RINAP), Oracc, the Open Richly Annotated Cuneiform Corpus."
+admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
+tracks      = ["B4"]
+
+[[dataset]]
+id          = "oracc-rinap-rinap3-json"
+description = "RINAP 3 subproject JSON archive: royal inscriptions of Sennacherib, with the texts"
+url         = "https://oracc.museum.upenn.edu/json/rinap-rinap3.zip"
+sha256      = "d8041d9c9fdef51402d7470b0b64993545dda65a1838f3a389620d9e548fc98c"
+bytes       = 12192081
+licence     = "CC BY-SA 3.0 (project web pages); CC0 (the archive's metadata.json)"
+attribution = "Royal Inscriptions of the Neo-Assyrian Period (RINAP), Oracc, the Open Richly Annotated Cuneiform Corpus."
+admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
+tracks      = ["B4"]
 
 # Qumran-Digital: Text und Lexikon (DFG project 465277421, Niedersaechsische
 # Akademie der Wissenschaften zu Goettingen), data version 2026-10-06, as the
