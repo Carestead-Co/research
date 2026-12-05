@@ -390,6 +390,6 @@ This records how the track is run. It changes no rule, bar or claim.
 **No-answer: the answer was not computed.** The run passed V1 (262 of 262
 year lines), then failed V2: 693 of 730 found pairs agreed (94.9%), under
 the 95% bar, on the registered 746 candidates. So no claim is read. A first
-run's code diverged from the registration in four places; it was corrected
+run's code diverged from the registration in six places; it was corrected
 and re-run with the same outcome (see the result). Result:
 [`../results/B4-assyrian-eponym-dates-2026-12-05.md`](../results/B4-assyrian-eponym-dates-2026-12-05.md).

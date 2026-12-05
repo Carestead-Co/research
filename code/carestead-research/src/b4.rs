@@ -291,11 +291,25 @@ pub fn reigns(kings: &[King], chron: &[(i32, Vec<&Line>)]) -> BTreeMap<String, R
                     if l.has("kussû") && l.has("ašābu") {
                         acc.entry(&k.cf).or_insert(*y);
                     }
-                    if l.has("šattu") {
-                        if let Some(n) = l.words.iter().find_map(number) {
-                            span.insert(&k.cf, (y + n, *y));
-                        }
-                    }
+
+                }
+            }
+        }
+    }
+    // `N šattu <king>`: a numeral right before `šattu` and the king's RN
+    // right after it. The first such note for a king is kept.
+    for (y, g) in chron {
+        for l in g {
+            for (i, w) in l.words.iter().enumerate() {
+                if w.cf() != "šattu" || i == 0 {
+                    continue;
+                }
+                let (Some(n), Some(rn)) = (number(&l.words[i - 1]), l.words.get(i + 1)) else { continue };
+                if rn.pos != "RN" {
+                    continue;
+                }
+                if let Some(k) = kings.iter().find(|k| k.cf == rn.cf()) {
+                    span.entry(&k.cf).or_insert((y + n, *y));
                 }
             }
         }
@@ -513,6 +527,8 @@ pub struct Dated {
 pub enum Rules {
     /// R2, then R3, then R4.
     All,
+    /// R2, then R4 (the events table registers R2 only).
+    EponymOrReign,
     /// R3, then R4 (no eponym formula is expected).
     PaluOrReign,
     /// R4 only (summary lists).
@@ -610,7 +626,7 @@ pub fn run(c: &Corpus) -> Run {
     // The events table fixes E1's, E3's and E5's source texts; E2 and E4
     // take every text of the king naming the person.
     let events: [Event; 5] = [
-        ("E1 Ahab at Qarqar", "Shalmaneser III", &["Ah-abi"], Rules::All, &["Q004607"]),
+        ("E1 Ahab at Qarqar", "Shalmaneser III", &["Ah-abi"], Rules::EponymOrReign, &["Q004607"]),
         ("E2 Jehu's tribute", "Shalmaneser III", &["Iaua"], Rules::PaluOrReign, &[]),
         ("E3 Joash's tribute", "Adad-nerari III", &["Iuʾasu"], Rules::Reign, &["Q004755"]),
         ("E4 Menahem's tribute", "Tiglath-pileser III", &["Menaheme"], Rules::Reign, &[]),
@@ -648,11 +664,11 @@ pub fn run(c: &Corpus) -> Run {
                     continue;
                 }
                 let d = match rules {
-                    Rules::All => r2_at(dates, e).map(|y| (Span::point(y), "R2")),
+                    Rules::All | Rules::EponymOrReign => r2_at(dates, e).map(|y| (Span::point(y), "R2")),
                     _ => None,
                 }
                 .or_else(|| match rules {
-                    Rules::Reign => None,
+                    Rules::Reign | Rules::EponymOrReign => None,
                     _ => palu_at(lines, e)
                         .zip(offsets.get(&kcf).copied().flatten())
                         .map(|(n, o)| (Span::point(o - n), "R3")),
@@ -726,6 +742,10 @@ pub fn run(c: &Corpus) -> Run {
         judah.len(),
         acc
     );
+    if reigns.get(&senn).is_some_and(|g| g.hi_from.contains("eponym")) && e7.is_some() {
+        let _ = writeln!(r, "  * E7's upper end rests on an eponym-year fallback bound");
+        out.fallback.insert("E7 the campaign against Hezekiah");
+    }
     out.events.insert("E7 the campaign against Hezekiah", e7);
 
     // Claims.
@@ -745,7 +765,7 @@ pub fn run(c: &Corpus) -> Run {
         let _ = writeln!(r, "* C2 (E2 is 841): {}{}", verdict(ev("E2"), &[841]), fb("E2"));
         let _ = writeln!(r, "* C3 (E5 includes 722 or 721): {}{}", verdict(ev("E5"), &[722, 721]), fb("E5"));
         let _ = writeln!(r, "* C4 (E6 is 705): {}", verdict(ev("E6"), &[705]));
-        let _ = writeln!(r, "* C5 (E7 includes 701): {}", verdict(ev("E7"), &[701]));
+        let _ = writeln!(r, "* C5 (E7 includes 701): {}{}", verdict(ev("E7"), &[701]), fb("E7"));
         let (e3, e4) = (ev("E3"), ev("E4"));
         for (s, t) in [(793, 753), (789, 748)] {
             let v = match (e3, e4) {
@@ -913,6 +933,24 @@ mod tests {
         let (pairs, off) = calibrate(&texts, &chron, Some(Span { hi: 765, lo: 760 }));
         assert_eq!(pairs.len(), 1);
         assert_eq!(off, Some(765));
+    }
+
+    #[test]
+    fn a_year_count_note_needs_numeral_sattu_king_in_sequence() {
+        let kings = vec![
+            King { cf: "K1".into(), gw: String::new(), eponym_years: vec![800] },
+            King { cf: "K2".into(), gw: String::new(), eponym_years: vec![780] },
+        ];
+        let mut n = w("x", "NU");
+        n.cf = None;
+        n.form = "28".into();
+        let note = line("782a", vec![n.clone(), w("šattu", "N"), w("K1", "RN"), w("K2", "RN")]);
+        let stray = line("770a", vec![w("K2", "RN"), n, w("šattu", "N")]);
+        let g = vec![(782, vec![&note]), (770, vec![&stray])];
+        let r = reigns(&kings, &g);
+        assert_eq!(r["K1"].hi_from, "own year-count note");
+        assert_eq!(r["K1"].span.hi, 810);
+        assert_ne!(r["K2"].hi_from, "own year-count note");
     }
 
     #[test]

@@ -21,8 +21,8 @@ the repository, with sha256 `9aad26e133c96e1ca399725da64d43d0832f36e0129bf23a362
 
 ## A post-run correction to the code, disclosed
 
-The first run's code differed from the registration in four places. Peer
-review found them on this PR. The code was corrected to the registration
+The first run's code differed from the registration in six places. Peer
+review found them on this PR, over two rounds. The code was corrected to the registration
 and run again. The outcome is the same: V2 fails both times.
 
 1. **V2's population.** The first run counted pairs whose first name began
@@ -35,6 +35,13 @@ and run again. The outcome is the same: V2 fails both times.
 3. **E7's Y1 took each Judah text's last eponym date.** The registration
    defines it as the largest (earliest) date. Corrected.
 4. **D2's site spans kept only each text's last date.** Corrected.
+5. **The `N šattu` year-count note was matched loosely.** Any digit on a line
+   with an RN and `šattu` counted, and the span went to every RN on the line.
+   It now needs the numeral, `šattu` and the king's RN in that order, and
+   the first note for a king is kept.
+6. **E1 could fall through to R3.** The events table registers E1 as R2, so
+   it now falls back to R4 only. The run also flags C5 when Sennacherib's
+   accession bound is an eponym-year fallback.
 
 The corrections touch only rules that are read after V2 passes, and V2's own
 rule now matches the registered count. Nothing was tuned toward a result: the
