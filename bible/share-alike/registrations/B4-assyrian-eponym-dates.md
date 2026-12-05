@@ -164,10 +164,13 @@ The year the throne changes hands belongs to **both** reigns. A king's reign
 runs from his accession year down to his successor's accession year,
 inclusive at both ends:
 
-* the accession is a Chronicle year line with `kussû` + `ašābu` (sat on the
-  throne) naming him;
-* or the Chronicle has a sub-line `N šattu <king>` (N years) under the year
-  line for year E, which gives the reign E + N - 1 down to E;
+* the accession is a Chronicle line, a year line or any sub-line under it,
+  with `kussû` + `ašābu` (sat on the throne) naming him. It gives the year
+  of its year line;
+* or a Chronicle line, again a year line or a sub-line, holds
+  `N šattu <king>` (N years) under the year line for year E. The note may
+  close his last year or open his successor's first, so it gives the reign
+  E + N down to E, which covers both readings;
 * a bound neither gives comes from the neighbouring king, in this order:
   * the upper bound is the last year of the previous king's reign by his own
     `N šattu` note;
@@ -176,7 +179,10 @@ inclusive at both ends:
   * the lower bound is taken the same way from the next king: his accession
     or the first year of his `N šattu` span, then his first eponym year.
 
-  A king's eponym year is a List year line whose name is an RN.
+  A king's eponym year is a List year line whose name is his RN. A king is
+  identified by his RN citation form, which carries his regnal numeral:
+  `Salmanu-ašared_III`, `_IV` and `_V` are three kings, never one. Kings are
+  ordered by their eponym years.
 * Sharing the succession year, and the eponym-year fallback, only ever widen
   a bracket. A fallback bound can sit years inside the true reign. The report
   names, for each event placed by R4, which kind of bound each end came from.
