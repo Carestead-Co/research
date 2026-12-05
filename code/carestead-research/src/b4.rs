@@ -381,14 +381,29 @@ pub fn r2_dates(lines: &[Line], ys: &BTreeMap<String, Vec<i32>>, reign: Option<S
     out
 }
 
-/// The R2 date that governs line `e`: the nearest within the 25 lines before.
+/// The lines holding `līmu` followed by a name, resolved or not.
 #[must_use]
-pub fn r2_at(dates: &[(usize, i32, String)], e: usize) -> Option<i32> {
-    dates
+pub fn limu_lines(lines: &[Line]) -> Vec<usize> {
+    lines
         .iter()
-        .rev()
-        .find(|(d, _, _)| *d <= e && e - d <= 25)
-        .map(|x| x.1)
+        .enumerate()
+        .filter(|(_, l)| {
+            l.words
+                .iter()
+                .position(|w| w.cf() == "līmu")
+                .is_some_and(|p| l.words[p + 1..].iter().any(Word::is_name))
+        })
+        .map(|(i, _)| i)
+        .collect()
+}
+
+/// The R2 date that governs line `e`: the nearest `līmu` line at or before
+/// it, within 25 lines. If that nearest line gives no year, there is no R2
+/// date; a farther line never dates it.
+#[must_use]
+pub fn r2_at(dates: &[(usize, i32, String)], limus: &[usize], e: usize) -> Option<i32> {
+    let near = limus.iter().rev().find(|d| **d <= e && e - **d <= 25)?;
+    dates.iter().find(|(d, _, _)| d == near).map(|x| x.1)
 }
 
 const ORDINALS: [(&str, i32); 21] = [
@@ -633,7 +648,7 @@ pub fn run(c: &Corpus) -> Run {
         (
             "E5 Samaria under Sargon II",
             "Sargon II",
-            &["Samerina", "Samerinayu"],
+            &["Samerina"],
             Rules::PaluOrReign,
             &["Q006482", "Q006488", "Q006489", "Q006490"],
         ),
@@ -664,7 +679,7 @@ pub fn run(c: &Corpus) -> Run {
                     continue;
                 }
                 let d = match rules {
-                    Rules::All | Rules::EponymOrReign => r2_at(dates, e).map(|y| (Span::point(y), "R2")),
+                    Rules::All | Rules::EponymOrReign => r2_at(dates, &limu_lines(lines), e).map(|y| (Span::point(y), "R2")),
                     _ => None,
                 }
                 .or_else(|| match rules {
@@ -902,8 +917,17 @@ mod tests {
         ];
         let d = r2_dates(&l, &ys, Some(Span { hi: 858, lo: 824 }));
         assert_eq!(d.iter().map(|x| x.1).collect::<Vec<_>>(), vec![855, 853]);
-        assert_eq!(r2_at(&d, 2), Some(853));
-        assert_eq!(r2_at(&d, 40), None);
+        let lim = limu_lines(&l);
+        assert_eq!(r2_at(&d, &lim, 2), Some(853));
+        assert_eq!(r2_at(&d, &lim, 40), None);
+        // A nearer līmu line whose name gives no year stops R2.
+        let l2 = vec![
+            line("1", vec![w("līmu", "N"), w("E", "PN")]),
+            line("2", vec![w("līmu", "N"), w("Unknown", "PN")]),
+            line("3", vec![w("Ah-abi", "RN")]),
+        ];
+        let d2 = r2_dates(&l2, &ys, Some(Span { hi: 858, lo: 824 }));
+        assert_eq!(r2_at(&d2, &limu_lines(&l2), 2), None);
     }
 
     #[test]
