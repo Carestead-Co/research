@@ -1,6 +1,6 @@
 # Bible research: share-alike tier (CC BY-SA 4.0)
 
-**Open, for two sources.** The UBS Dictionary of Biblical Hebrew (SDBH, CC BY-SA
+**Open, for three sources.** The UBS Dictionary of Biblical Hebrew (SDBH, CC BY-SA
 4.0) was admitted on 2026-11-16, for research only. Its three files are
 pinned in [`manifest.toml`](manifest.toml) by the sha256 measured at the first
 fetch (2026-11-27), after its first track's registration merged. Registrations
@@ -21,6 +21,12 @@ ria5, RINAP 1-3), pinned for track
 four. Their web pages state CC BY-SA 3.0 and each archive's
 `metadata.json` states CC0; the stricter statement governs here until the
 owner rules otherwise.
+
+Qumran-Digital (CC BY-SA 4.0), the Goettingen DFG project's transcriptions,
+lemmas and parsings of the Dead Sea Scrolls, was admitted on 2026-12-05 despite
+the doubt over the Abegg text it rests on, and fetched the same day as the
+Text-Fabric dataset `rdtaylorjr/qumran` at one commit, pinned in
+[`manifest.toml`](manifest.toml). No track reads it yet.
 
 When a source is admitted:
 
