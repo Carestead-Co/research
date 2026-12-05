@@ -284,6 +284,10 @@ Disclosed in full, because this track was designed after reading the data.
 * **The Kurkh lines that date campaigns by eponym**, the palû markers of
   Shalmaneser III 008 and 010, and the Iran Stele's palû markers and Menahem
   lines.
+* **Shalmaneser III's campaign lines begin "from Nineveh" (`ištu Ninua`).**
+  R3's rule that skips a place after `ištu` was written after seeing that,
+  and so was the rule that takes the Chronicle's destination after `ana` or
+  `ina` (its lines open with the eponym's own province).
 * **Sargon II 001's "rēš šarrūti … Samerinayu" passage**, and that the
   Sargon II 007 display text joins Samaria to his reign's beginning.
 
