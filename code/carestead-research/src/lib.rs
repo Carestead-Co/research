@@ -16,10 +16,12 @@
 //! * [`b1`]: track B1, parallel lines with SDBH's meaning fields.
 //! * [`followup`]: tracks B2 and B3, B1's follow-ups on held-out books.
 //! * [`oracc`]: ORACC's lemmatised JSON, read as lines (track B4).
-//! * [`b4`]: track B4, the years the Assyrian sources give.
+//! * [`b4`]: track B4, the years the Assyrian sources give (and B5).
+//! * [`b6`]: track B6, an audit of B5's non-adjacent manuscript pairs.
 
 pub mod b1;
 pub mod b4;
+pub mod b6;
 pub mod books;
 pub mod followup;
 pub mod kernel;
