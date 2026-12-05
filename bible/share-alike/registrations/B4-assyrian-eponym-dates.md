@@ -138,7 +138,7 @@ guide word (`gw`). An unlemmatised sign group counts as a word with no `cf`.
   form: `mahrû` 1, `šanû` 2, `šalšu` 3, `rebû` 4, `hamšu` 5, `šeššu` 6, `sebû`
   7, `samānû` 8, `tišû` 9, `ešrû` 10, `ištēnšeret` 11, `šinšeret` 12,
   `šalāšeret` 13, `erbēšeret` 14, `hamiššeret` 15, `šeššeret` 16,
-  `sebēšeret` 17, `samānēšret` 18, `tišēšeret` 19, `ešrā` 20.
+  `sebēšeret` 17, `samānēšret` 18 (the form ORACC's lemmatisation uses; `samānēšeret` is also accepted), `tišēšeret` 19, `ešrā` 20.
 * The event is dated only when its king has a calibration.
 
 A **campaign's place** is the first `GN` or `SN` lemma after its date word,
@@ -181,6 +181,13 @@ inclusive at both ends:
 
 An event with no R2 or R3 date is placed in its king's reign. A summary
 inscription or tribute list is always placed by R4 (see the counter-readings).
+
+**R5, an event in several texts.**
+
+* Each text is dated by R2-R4 on its first line naming the event.
+* The event's year or range is the span that covers every text's result.
+* It is a single year only when every text gives the same year. This can
+  only widen a result.
 
 ## The events (units)
 
