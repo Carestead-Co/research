@@ -129,17 +129,30 @@ guide word (`gw`). An unlemmatised sign group counts as a word with no `cf`.
 
 **R3, palû-dated events.**
 
-* An event whose own line, or one of the 10 lines before it with no other
-  palû numeral in between, carries a numeral before `palû`, is in palû n.
-* It is dated only when its king has a calibration.
-* A **calibration pair** (n, y) is a campaign that carries palû n in one of
-  the king's texts and year y in another. The year comes either:
-  * by R2, from an eponym-dated text whose campaign names the same first
-    place (`GN`/`SN` lemma) after the date; or
-  * from a Chronicle year line in that king's reign naming the same place as
-    its destination.
-* The calibration is the offset y + n. V3 requires every pair of the king to
-  give the same offset. The event's year is that offset minus n.
+* An event is in palû n when its own line, or one of the 10 lines before it
+  with no other palû numeral in between, carries a numeral just before
+  `palû`.
+* A numeral is a digit form (`4`, `3-ši` read as 3) or an ordinal citation
+  form: `mahrû` 1, `šanû` 2, `šalšu` 3, `rebû` 4, `hamšu` 5, `šeššu` 6, `sebû`
+  7, `samānû` 8, `tišû` 9, `ešrû` 10, `ištēnšeret` 11, `šinšeret` 12,
+  `šalāšeret` 13, `erbēšeret` 14, `hamiššeret` 15, `šeššeret` 16,
+  `sebēšeret` 17, `samānēšret` 18, `tišēšeret` 19, `ešrā` 20.
+* The event is dated only when its king has a calibration.
+
+A **campaign's place** is the first `GN` or `SN` lemma after its date word,
+in the same line or the next 10. A place right after `ištu` ("from") is the
+starting point, not the target, and is skipped.
+
+A **calibration pair** (n, y) is a campaign that carries palû n in one of the
+king's texts and year y in another, matched on its place. The year comes
+either:
+
+* by R2, from a line of the king's that holds `līmu` + a name; or
+* from a Chronicle year line (with its sub-lines) in the king's reign, whose
+  place is the first `GN`/`SN` right after `ana` or `ina`.
+
+Each pair gives the offset y + n. V3 requires every pair of the king to give
+the same offset, and then palû n is year offset - n.
 
 **R4, reigns.** Years are BC, so they count down: a larger number is earlier. A
 king's reign runs from his accession year down to the year before his
