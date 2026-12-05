@@ -1,8 +1,6 @@
 # Bible research: share-alike tier (CC BY-SA 4.0)
 
-**Open, for two sources.** ORACC's Assyrian corpora (SAAo's eponym
-lists, RIAo and RINAP) were admitted on 2026-12-05 for track
-[B4](registrations/B4-assyrian-eponym-dates.md). The UBS Dictionary of Biblical Hebrew (SDBH, CC BY-SA
+**Open, for two sources.** The UBS Dictionary of Biblical Hebrew (SDBH, CC BY-SA
 4.0) was admitted on 2026-11-16, for research only. Its three files are
 pinned in [`manifest.toml`](manifest.toml) by the sha256 measured at the first
 fetch (2026-11-27), after its first track's registration merged. Registrations
@@ -13,6 +11,16 @@ fields) ran on 2026-11-27 and failed validation: prose's join to SDBH was
 ran the same day on held-out books and also failed validation: B2 (poetry
 only) joined 88.7%, under 90%, and B3 (position and Strong's agreed) joined
 poetry at 72.4%, under 75%.
+
+ORACC's Assyrian corpora (SAAo with Millard's eponym list SAAS 2, RIAo and
+RINAP) were admitted by name on 2026-12-05 and fetched the same day as their
+four project JSON archives, pinned in [`manifest.toml`](manifest.toml), plus
+the four subproject archives that hold the royal inscriptions' texts (RIAo
+ria5, RINAP 1-3), pinned for track
+[B4](registrations/B4-assyrian-eponym-dates.md), which reads SAAS 2 and those
+four. Their web pages state CC BY-SA 3.0 and each archive's
+`metadata.json` states CC0; the stricter statement governs here until the
+owner rules otherwise.
 
 When a source is admitted:
 

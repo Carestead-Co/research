@@ -81,11 +81,11 @@ track reads is pinned in `b4-files.tsv` beside the code.
 
 | id | bundle | bytes | sha256 |
 |---|---|---|---|
-| `oracc-saao-saas2` | `saao-saas2.zip` (eponym list, eponym chronicle, 21 manuscripts) | 1540914 | `ed724a8fd80dcb8d1691e4af6df10d5077360a5df6dffbc51de4adde88d31547` |
-| `oracc-riao-ria5` | `riao-ria5.zip` (Shalmaneser III to Aššur-nerari V) | 5797230 | `360910d056d94b49c6d37fdbe8e06b8593b9d2011a892e36503c29e7449e933f` |
-| `oracc-rinap-rinap1` | `rinap-rinap1.zip` (Tiglath-pileser III, Shalmaneser V) | 3331378 | `0c3c9f23002e0fed22b6498a898bb1199968be30760d244fdb8e0c3ed877c124` |
-| `oracc-rinap-rinap2` | `rinap-rinap2.zip` (Sargon II) | 10716938 | `fc753e90bb736479354bdc80ccf013053585786cd5755e6fc6ef8fd6838cf2b1` |
-| `oracc-rinap-rinap3` | `rinap-rinap3.zip` (Sennacherib) | 12192081 | `d8041d9c9fdef51402d7470b0b64993545dda65a1838f3a389620d9e548fc98c` |
+| `oracc-saao-saas2-json` | `saao-saas2.zip` (eponym list, eponym chronicle, 21 manuscripts) | 1540914 | `ed724a8fd80dcb8d1691e4af6df10d5077360a5df6dffbc51de4adde88d31547` |
+| `oracc-riao-ria5-json` | `riao-ria5.zip` (Shalmaneser III to Aššur-nerari V) | 5797230 | `360910d056d94b49c6d37fdbe8e06b8593b9d2011a892e36503c29e7449e933f` |
+| `oracc-rinap-rinap1-json` | `rinap-rinap1.zip` (Tiglath-pileser III, Shalmaneser V) | 3331378 | `0c3c9f23002e0fed22b6498a898bb1199968be30760d244fdb8e0c3ed877c124` |
+| `oracc-rinap-rinap2-json` | `rinap-rinap2.zip` (Sargon II) | 10716938 | `fc753e90bb736479354bdc80ccf013053585786cd5755e6fc6ef8fd6838cf2b1` |
+| `oracc-rinap-rinap3-json` | `rinap-rinap3.zip` (Sennacherib) | 12192081 | `d8041d9c9fdef51402d7470b0b64993545dda65a1838f3a389620d9e548fc98c` |
 
 **Licence, as the publisher states it, in two places that differ.**
 
