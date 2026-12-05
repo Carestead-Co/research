@@ -141,15 +141,18 @@ guide word (`gw`). An unlemmatised sign group counts as a word with no `cf`.
 * The calibration is the offset y + n. V3 requires every pair of the king to
   give the same offset. The event's year is that offset minus n.
 
-**R4, reigns.** A king's reign is the span from his accession to his
+**R4, reigns.** Years are BC, so they count down: a larger number is earlier. A
+king's reign runs from his accession year down to the year before his
 successor's accession:
 
 * the accession is a Chronicle year line with `kussû` + `ašābu` (sat on the
-  throne) naming the king;
-* or the end of reign is a Chronicle sub-line `N šattu <king>` (N years),
-  giving the span end - N + 1 to end;
-* a bound no line gives is the nearest bound the data does give, widened to
-  the king's own eponym year if that is all there is.
+  throne) naming him;
+* or the Chronicle has a sub-line `N šattu <king>` (N years) under the year
+  line for year E, which gives the reign E + N - 1 down to E;
+* a bound neither gives is the nearest bound the data does give: the upper
+  bound is the year after the previous king's last eponym year, and the lower
+  bound is the year before the next king's first eponym year (a king's eponym
+  year is a List year line whose name is an RN).
 
 An event with no R2 or R3 date is placed in its king's reign. A summary
 inscription or tribute list is always placed by R4 (see the counter-readings).
@@ -166,12 +169,15 @@ inscription or tribute list is always placed by R4 (see the counter-readings).
 | E6 | Sennacherib's accession | the Chronicle | the year line with Sennacherib and `kussû`/`ašābu` or `māru šarri` (the son of the king), within 3 lines of Sargon's death (`dâku`) |
 | E7 | Sennacherib's campaign against Hezekiah (Hazaqi-Yau, Ursalimmu) | RINAP 3, every text with a `līmu` date | bracket (Y0, Y1] below |
 
-**E7's bracket.**
+**E7's bracket** (BC, so later in time is a smaller number).
 
-* Y1 is the earliest R2 year of a text naming Hazaqi-Yau or Ursalimmu.
-* Y0 is the latest R2 year of a text that narrates campaigns (has `girru`,
-  campaign) and names neither.
-* E7 is not dated when Y0 >= Y1.
+* Y1 is the largest R2 year (the earliest in time) of any text naming
+  Hazaqi-Yau or Ursalimmu. The campaign happened in Y1 or before it, so its
+  year is at least Y1.
+* Y0 is the smallest R2 year among texts dated before Y1 (larger than Y1)
+  that narrate campaigns (have `girru`, campaign) and name neither. The
+  campaign happened after Y0, so its year is below Y0.
+* E7 is Y1 up to Y0 - 1. It is not dated when no such Y0 exists.
 
 ## V: validation, read first. If V1 or V2 fails, no claim is read.
 
@@ -205,9 +211,13 @@ Every year is conditional on the 763 eclipse.
 * **C3:** E5 includes 722 or 721.
 * **C4:** E6 is 705.
 * **C5:** E7 includes 701.
-* **C6 (Jeroboam II):** both 793-753 and 789-748 lie after E3's earliest
-  year and end no later than E4's latest year. This is a bracket test only:
-  the Assyrian sources never name him.
+* **C6 (Jeroboam II):** Kings has him succeed Joash, after Joash's tribute,
+  and die before Menahem's reign. So a reference span S..T (S the earlier
+  year, larger in BC) is consistent when S is smaller than E3's largest year
+  (his accession can follow some tribute year of Joash) and T is larger than
+  E4's smallest year (his death can precede some tribute year of Menahem).
+  Both 793-753 and 789-748 are tested. This is a bracket test only: the
+  Assyrian sources never name him, so C6 is never "confirmed".
 
 ## Descriptive (decides nothing)
 
