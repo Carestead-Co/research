@@ -101,7 +101,8 @@ admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
 tracks      = []
 
 # The four ORACC subproject archives that hold the royal inscriptions' texts
-# (the project archives above hold catalogues and indexes only). Fetched
+# (the RIAo and RINAP project archives above hold catalogues and indexes
+# only; SAAS 2 above holds the eponym texts B4 counts). Fetched
 # 2026-12-05 for track B4 to ~/research-assets-tier-b/oracc/2026-12-05/;
 # never committed. Licence as above.
 
