@@ -183,7 +183,12 @@ inclusive at both ends:
   A claim that is consistent only because of a fallback bound says so.
 
 An event with no R2 or R3 date is placed in its king's reign. A summary
-inscription or tribute list is always placed by R4 (see the counter-readings).
+inscription or tribute list is placed by R4 only (see the counter-readings).
+**Which events count as one is fixed by the events table below:** E3 and E4
+are placed by R4 only. E2 (Jehu) and E5 (Samaria) may use R3, because their
+texts include annals that narrate the event under a palû heading. R3's
+10-line window can still attach the wrong heading; see the strongest case
+against the design.
 
 **R5, an event in several texts.**
 
@@ -211,8 +216,9 @@ inscription or tribute list is always placed by R4 (see the counter-readings).
   year is at least Y1.
 * Y0 is the smallest R2 year among texts dated before Y1 (larger than Y1)
   that narrate campaigns (have `girru`, campaign) and name neither. The
-  campaign happened after Y0, so its year is below Y0.
-* E7 is Y1 up to Y0 - 1. It is not dated when no such Y0 exists.
+  campaign happened no earlier than Y0: it can fall later in the same year as
+  that text.
+* E7 is Y1 up to Y0. It is not dated when no such Y0 exists.
 
 ## V: validation, read first. If V1 or V2 fails, no claim is read.
 
@@ -332,9 +338,13 @@ they can only widen a result, never narrow it.
   it, not that the edition is right.
 * **The eclipse identification is the whole of the BC calendar here**, and
   it is untested.
-* **R2's 25-line window and R3's 10-line window are guesses** at how far a
-  date formula governs a narrative. A different window could change which
-  eponym an event gets.
+* **R2's 25-line window and R3's 10-line window are guesses.** For E2, a
+  palû heading within 10 lines of a Jehu line that belongs to another
+  campaign would date it wrongly. R5 then reports a range if the texts
+  disagree, and a single year only if every text agrees.
+  More generally, both windows are guesses at how far a date formula
+  governs a narrative. A different window could change which eponym an event
+  gets.
 * **The rules are lemma-based.** ORACC's lemmatisation of a broken name could
   be wrong.
 
