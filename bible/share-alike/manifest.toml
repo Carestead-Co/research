@@ -99,3 +99,23 @@ licence     = "CC BY-SA 3.0 (project web pages); CC0 (the archive's metadata.jso
 attribution = "Royal Inscriptions of the Neo-Assyrian Period (RINAP), Oracc, the Open Richly Annotated Cuneiform Corpus."
 admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
 tracks      = []
+
+# Qumran-Digital: Text und Lexikon (DFG project 465277421, Niedersaechsische
+# Akademie der Wissenschaften zu Goettingen), data version 2026-10-06, as the
+# Text-Fabric dataset rdtaylorjr/qumran at commit 80230c30bc48d34ab600db597e12f16acd987713,
+# fetched as that commit's archive. Admitted 2026-12-05 by Carestead's owner,
+# despite the doubt over the Abegg text it rests on. Fetched 2026-12-05; all
+# 5,933 files matched the commit's git tree. Never committed. The archive is
+# GitHub's generated tarball, so if GitHub ever regenerates it with different
+# bytes, re-verify against the commit's tree rather than trusting the sha256.
+
+[[dataset]]
+id          = "qumran-digital-tf"
+description = "Qumran-Digital, 1,173 transcriptions (866 non-biblical and 263 biblical scroll manuscripts, 44 comparison texts) with lemmas, parsings, syntax and parallels, as Text-Fabric plus the raw API responses; rdtaylorjr/qumran commit 80230c30bc, 5,933 files, 524 MB extracted"
+url         = "https://codeload.github.com/rdtaylorjr/qumran/tar.gz/80230c30bc48d34ab600db597e12f16acd987713"
+sha256      = "0d46582e1887b9a1b2bf32aa054ddd85e1b57efad9b13ef800ed93e7d2e465da"
+bytes       = 49730025
+licence     = "Creative Commons Attribution-ShareAlike 4.0 International License"
+attribution = "© 2022 DFG-Projekt 465277421 Qumran-Digital: Text und Lexikon, CC BY-SA 4.0; on the basis of a text of the former Qumran-Wörterbuch project of the Niedersächsische Akademie der Wissenschaften zu Göttingen, which was based on a forerunner text by Martin Abegg. Text-Fabric conversion by Rusty Taylor."
+admitted    = "2026-12-05, Carestead's owner (Qumran-Digital share-alike admission)"
+tracks      = []
