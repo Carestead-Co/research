@@ -181,6 +181,15 @@ inclusive at both ends:
     which keeps the shared succession year inside this king's bracket), then
     his first eponym year.
 
+* **When more than one of these gives a bound, the widest wins.** The upper
+  bound is the largest (earliest) year that any of the king's own accession
+  note, his own `N šattu` note, or the previous king's `N šattu` note gives.
+  The lower bound is the smallest (latest) year that any of his own
+  `N šattu` note, the next king's accession note, or the next king's
+  `N šattu` note gives. The eponym-year fallback applies only when none of
+  them gives that bound. So a succession year that two notes place a year
+  apart is inside both reigns.
+
   A king's eponym year is a List year line whose name is his RN. A king is
   identified by his RN citation form, which carries his regnal numeral:
   `Salmanu-ašared_III`, `_IV` and `_V` are three kings, never one. Kings are
