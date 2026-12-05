@@ -384,3 +384,10 @@ This records how the track is run. It changes no rule, bar or claim.
   the five bundles against the manifest's sha256, and each of the 802 files
   it reads against `b4-files.tsv`, before reading anything.
 * **No rule had been applied to the real data** when this was written.
+
+## Completion (2026-12-05)
+
+**No-answer: the answer was not computed.** The run passed V1 (262 of 262
+year lines), then failed V2: 94.4% of found pairs agreed, under the 95% bar
+(94.9% on the 746 pairs the unit count used). So no claim is read. Result:
+[`../results/B4-assyrian-eponym-dates-2026-12-05.md`](../results/B4-assyrian-eponym-dates-2026-12-05.md).
