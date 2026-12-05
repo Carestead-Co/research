@@ -1,0 +1,292 @@
+# Track B4: the years the Assyrian sources give for Israel's and Judah's contacts with Assyria (assyrian-eponym-dates)
+
+Pre-registered 2026-12-05. After the merge, any change is a dated pre-run
+amendment, written before the first run. No amendment may change a rule, a
+bar or a claim.
+
+Tier B track 4. The registration, code, run and result note live in this
+repository only, under the share-alike tier's firewall: no byte, figure or
+fitted value from these sources goes into any Carestead product.
+
+## Why this track
+
+A background answer on the book of Jonah gave these years as background
+knowledge, unverified:
+
+* Jeroboam II c. 793-753 or 789-748 BC;
+* Samaria taken in 722/721;
+* Sennacherib on the throne from 705 and at Nineveh after it;
+* Shalmaneser III's battle at Qarqar (853) and Jehu's tribute (841).
+
+Carestead held no Assyrian chronology. Track 3s, the text-internal chronology
+solver, takes 853, 841 and 701 BC as fixed anchors and does not measure them.
+
+On 2026-12-05 the owner admitted ORACC's SAAo (including SAAS 2, Millard's
+*The Eponyms of the Assyrian Empire 910-612 B.C.*), RIAo and RINAP to this
+tier, and ordered the fetch and this track.
+
+## What it would take
+
+**What must be shown.** Each year needs four things:
+
+1. **A continuous year count.** One eponym per year, with no gap and no
+   doubled year over the span read.
+2. **One external anchor tying the count to the BC calendar.** Here that is
+   the solar eclipse in the month Simanu, which the Eponym Chronicle records
+   in Bur-Sagale's year and which is identified with 15 June 763 BC.
+3. **For each event, a date formula in an Assyrian source**, read by a rule
+   fixed in advance:
+   * an eponym named with the event;
+   * a regnal year (palû) that the king's own sources tie to an eponym;
+   * or, failing both, the reign it falls in.
+4. **For Kings' own years, Kings' reign lengths.** The Assyrian sources never
+   name Jeroboam II. His dates can only come from Kings, held between the
+   Assyrian dates of Joash's tribute and Menahem's tribute.
+
+**The counter-readings to account for.**
+
+* **The eclipse anchor.** The identification of the eclipse with 763 BC is
+  astronomy this track does not redo. Every year it prints is conditional on
+  it. This track leaves that open, and says so in every claim.
+* **The edition is not raw data.** The composite list and chronicle are
+  Millard's (1994) reconstruction from manuscripts, lemmatised by ORACC.
+  ORACC's glosses print his BC years. A count that only re-reads his labels
+  proves nothing. So the count ignores every label and gloss year, rebuilds
+  the years by counting lines from the eclipse, and checks the edition's own
+  manuscripts against the composite (V2). It still cannot catch an error
+  shared by Millard and every manuscript.
+* **A palû is not an eponym year.** Assyrian scribes counted regnal years and
+  campaigns differently from king to king, and the offset of palû 1 from the
+  accession year varies. So a palû-dated event is dated only through a
+  calibration from that king's own sources (V3). Otherwise it gets the reign
+  bracket.
+* **Summary inscriptions are not chronological.** A tribute list in a summary
+  or stele text may gather several years. Such a list is never dated by its
+  position in the text, only by its reign.
+
+**Which obligations this track meets, and which it leaves.**
+
+* **Meets:** 1 (V1, V2) and 3, plus a bracket under 4.
+* **Leaves:** 2. The eclipse identification is named, not tested.
+* **Also leaves:** the fall of Nineveh in 612. That rests on a Babylonian
+  chronicle and on a source held only for private use (Gadd 1923), not on
+  this tier's data.
+
+## The data
+
+These five ORACC JSON bundles were fetched 2026-12-05 from
+`https://oracc.museum.upenn.edu/json/`. They are pinned in
+[`../manifest.toml`](../manifest.toml) by sha256, and each extracted file the
+track reads is pinned in `b4-files.tsv` beside the code.
+
+| id | bundle | bytes | sha256 |
+|---|---|---|---|
+| `oracc-saao-saas2` | `saao-saas2.zip` (eponym list, eponym chronicle, 21 manuscripts) | 1540914 | `ed724a8fd80dcb8d1691e4af6df10d5077360a5df6dffbc51de4adde88d31547` |
+| `oracc-riao-ria5` | `riao-ria5.zip` (Shalmaneser III to Aššur-nerari V) | 5797230 | `360910d056d94b49c6d37fdbe8e06b8593b9d2011a892e36503c29e7449e933f` |
+| `oracc-rinap-rinap1` | `rinap-rinap1.zip` (Tiglath-pileser III, Shalmaneser V) | 3331378 | `0c3c9f23002e0fed22b6498a898bb1199968be30760d244fdb8e0c3ed877c124` |
+| `oracc-rinap-rinap2` | `rinap-rinap2.zip` (Sargon II) | 10716938 | `fc753e90bb736479354bdc80ccf013053585786cd5755e6fc6ef8fd6838cf2b1` |
+| `oracc-rinap-rinap3` | `rinap-rinap3.zip` (Sennacherib) | 12192081 | `d8041d9c9fdef51402d7470b0b64993545dda65a1838f3a389620d9e548fc98c` |
+
+**Licence, as the publisher states it, in two places that differ.**
+
+* The project web pages say "Content released under a CC BY-SA 3.0 license".
+* Each JSON file's own `license` field says "This data is released under the
+  CC0 license".
+
+This tier takes the stricter of the two, as the owner's ruling did. The
+difference is reported to the owner. Nothing here assumes the CC0 reading.
+
+## Rules, fixed now
+
+**Lines.** A text's lines are its `line-start` nodes in document order. A
+line's words are its lemmatised forms, read as citation form (`cf`) and
+guide word (`gw`). An unlemmatised sign group counts as a word with no `cf`.
+
+* **No label or gloss year is read anywhere by the count.** That means a line
+  label's digits, and any year inside a `gw` (`eponym of the year 853`).
+* Labels are used only to tell a sub-line from a line. A label ending in a
+  lower-case letter (`744a`) is a sub-line, never a year.
+* V1 compares the labels with the count after the count is made.
+
+**R1, the year count.**
+
+* In the composite Eponym List (`Q004243`), a **year line** is a line whose
+  label has no letter suffix.
+* The anchor is the composite Eponym Chronicle's (`Q007771`) year line that
+  holds the lemma `antalû` (eclipse) together with `Šamaš`. Its first
+  personal name is the anchor eponym.
+* The anchor eponym's line in the list is year 763. A year line k lines
+  before it is 763 + k, and k lines after it is 763 - k.
+* A name that is eponym more than once takes the occurrence the rule in use
+  names; otherwise the one nearest the event's reign.
+
+**R2, eponym-dated events.**
+
+* An event line within 25 lines after a line holding `līmu` followed by a
+  personal name is dated to that name's year.
+* If the name occurs twice in the list, take the earliest occurrence that is
+  inside the reign (R4) and not earlier than the text's previous R2 date.
+
+**R3, palû-dated events.**
+
+* An event whose own line, or one of the 10 lines before it with no other
+  palû numeral in between, carries a numeral before `palû`, is in palû n.
+* It is dated only when its king has a calibration.
+* A **calibration pair** (n, y) is a campaign that carries palû n in one of
+  the king's texts and year y in another. The year comes either:
+  * by R2, from an eponym-dated text whose campaign names the same first
+    place (`GN`/`SN` lemma) after the date; or
+  * from a Chronicle year line in that king's reign naming the same place as
+    its destination.
+* The calibration is the offset y + n. V3 requires every pair of the king to
+  give the same offset. The event's year is that offset minus n.
+
+**R4, reigns.** A king's reign is the span from his accession to his
+successor's accession:
+
+* the accession is a Chronicle year line with `kussû` + `ašābu` (sat on the
+  throne) naming the king;
+* or the end of reign is a Chronicle sub-line `N šattu <king>` (N years),
+  giving the span end - N + 1 to end;
+* a bound no line gives is the nearest bound the data does give, widened to
+  the king's own eponym year if that is all there is.
+
+An event with no R2 or R3 date is placed in its king's reign. A summary
+inscription or tribute list is always placed by R4 (see the counter-readings).
+
+## The events (units)
+
+| # | Event | Source texts (ORACC ids) | Rule |
+|---|---|---|---|
+| E1 | Ahab of Israel at Qarqar (Ah-abi Sirʾalayu) | RIAo Shalmaneser III 002 (Kurkh), `Q004607` | R2 |
+| E2 | Jehu's tribute (Iaua) | Shalmaneser III 008, 010, 012, 016, 088 | R3, else R4 |
+| E3 | Joash of Samaria's tribute (Iuʾasu Samerinayu) | Adad-nerari III 07 (Tell al-Rimah) | R4 |
+| E4 | Menahem of Samaria's tribute (Menaheme) | Tiglath-pileser III 14, 27, 32, 35 | R4 (summary lists) |
+| E5 | Samaria taken (Samerina), as Sargon II claims it | Sargon II 001, 007, 008, 009 | R3 if the text gives a palû and Sargon calibrates, else R4 |
+| E6 | Sennacherib's accession | the Chronicle | the year line with Sennacherib and `kussû`/`ašābu` or `māru šarri` (the son of the king), within 3 lines of Sargon's death (`dâku`) |
+| E7 | Sennacherib's campaign against Hezekiah (Hazaqi-Yau, Ursalimmu) | RINAP 3, every text with a `līmu` date | bracket (Y0, Y1] below |
+
+**E7's bracket.**
+
+* Y1 is the earliest R2 year of a text naming Hazaqi-Yau or Ursalimmu.
+* Y0 is the latest R2 year of a text that narrates campaigns (has `girru`,
+  campaign) and names neither.
+* E7 is not dated when Y0 >= Y1.
+
+## V: validation, read first. If V1 or V2 fails, no claim is read.
+
+* **V1 (continuity and anchor):**
+  * the anchor line exists in both the Chronicle and the List;
+  * R1's count, made without labels, equals the edition's own label on
+    **every** year line of the List;
+  * there are no two year lines with one label.
+
+  Bar: 100%.
+* **V2 (the manuscripts agree with the composite):** of the 746 candidate
+  pairs counted below, the pairs whose two names are both found in the
+  composite must be adjacent there, in the same order, for at least 95% of
+  them.
+* **V3 (calibration, per king):** all of a king's calibration pairs give one
+  offset. A king that fails V3, or has no pair, gets R4 for every R3 event.
+  That changes no claim's reading rule.
+
+## The claims
+
+Each claim is read only if V1 and V2 pass. Each gets one of three outcomes:
+
+* **confirmed:** the rule gives one year and it is the year below;
+* **consistent, not pinned:** the rule gives a range that contains the year;
+* **contradicted:** the year is outside what the rule gives.
+
+Every year is conditional on the 763 eclipse.
+
+* **C1:** E1 is 853.
+* **C2:** E2 is 841.
+* **C3:** E5 includes 722 or 721.
+* **C4:** E6 is 705.
+* **C5:** E7 includes 701.
+* **C6 (Jeroboam II):** both 793-753 and 789-748 lie after E3's earliest
+  year and end no later than E4's latest year. This is a bracket test only:
+  the Assyrian sources never name him.
+
+## Descriptive (decides nothing)
+
+* **D1:** Jeroboam II's span from Kings' reign lengths alone (Jehoash 16,
+  Jeroboam 41, Zechariah 6 months, Shallum 1 month, Menahem 10; 2 Kings
+  13-15), set between E3 and E4 with no co-regency and no accession-year
+  rule. It is printed beside both reference spans.
+* **D2:** Sennacherib's eponym-dated texts by provenance, earliest and latest
+  year per site, and Sargon II's texts by provenance (counts). This is the
+  data behind the Jonah answer's "Nineveh became capital under Sennacherib";
+  "capital" is not a field these sources code.
+* **D3:** each calibration pair, each R2 match, and the list and chronicle
+  lines read, printed so a reader can check every rule application.
+
+## Unit count
+
+Counted on the extracted bundles by a script outside this repository. Its
+output has sha256
+`e17fb2e191c37aa1589c4be1430a1e5146ca4c6f1c9c2b51503d59ffde545a14`; it is saved as
+`~/research-assets-tier-b/oracc/b4-unit-count-2026-12-05.txt`.
+
+* **List:** 270 lines in the composite Eponym List, 216 of them beginning
+  with a name (the rest broken or sub-lines). **Chronicle:** 194 lines.
+* **V2:** 746 candidate adjacent name pairs across the 21 manuscripts, from
+  0 to 157 a manuscript. The 95% bar needs about 709.
+* **E1-E7:** 7 events, each with at least one source text:
+  * Ahab 1;
+  * Jehu 5;
+  * Joash 1;
+  * Menahem 6;
+  * Samaria under Sargon 4;
+  * the Chronicle line for E6;
+  * Hezekiah 17, of which some carry a `līmu` date.
+* **RINAP 3:** 23 of Sennacherib's 261 texts carry a `līmu` line, so E7's
+  bracket has 23 candidate dates.
+* **Shalmaneser III:** 12 of 131 texts carry a `līmu` line and 18 a palû
+  numeral, the candidates for V3's calibration pairs.
+
+There is no power gate: no claim is a statistical test. Each is a derivation
+that either yields a year or range or fails a stated rule.
+
+## Already seen, before this was written
+
+Disclosed in full, because this track was designed after reading the data.
+
+* **ORACC's glosses print Millard's BC years.** While surveying, I saw the
+  list labels and glosses for 910-899, 763-744 and the king lines.
+* **Chronicle lines seen** for 853, 841 (broken), 763 (the eclipse),
+  746-743, 738, 734-732, 727-720 (mostly broken), 719, 709, 705-699, and the
+  reign notes 858a, 782a and 823a.
+* **The Kurkh lines that date campaigns by eponym**, the palû markers of
+  Shalmaneser III 008 and 010, and the Iran Stele's palû markers and Menahem
+  lines.
+* **Sargon II 001's "rēš šarrūti … Samerinayu" passage**, and that the
+  Sargon II 007 display text joins Samaria to his reign's beginning.
+
+So the outcome is largely foreseeable for C1 and C4. The track's value is
+that each year is now derived by a stated rule, from a count that does not
+read the labels, with the edition's continuity (V1) and manuscript support
+(V2) checked. The rules for summary lists (R4) and palû calibration (R3)
+were set to the conservative side after seeing the Iran Stele's layout, so
+they can only widen a result, never narrow it.
+
+## The strongest case against the design
+
+* **V1 and V2 are close to true by construction.** Millard built the
+  composite from these manuscripts and numbered it by years. A pass shows the
+  edition is internally consistent and that this track's count reproduces
+  it, not that the edition is right.
+* **The eclipse identification is the whole of the BC calendar here**, and
+  it is untested.
+* **R2's 25-line window and R3's 10-line window are guesses** at how far a
+  date formula governs a narrative. A different window could change which
+  eponym an event gets.
+* **The rules are lemma-based.** ORACC's lemmatisation of a broken name could
+  be wrong.
+
+## Not shown, whatever happens
+
+* The fall of Nineveh (612).
+* Any year before 910 or after the list's last year line.
+* Any reading of Kings' theology or of the book of Jonah.

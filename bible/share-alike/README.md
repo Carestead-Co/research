@@ -1,6 +1,8 @@
 # Bible research: share-alike tier (CC BY-SA 4.0)
 
-**Open, for one source.** The UBS Dictionary of Biblical Hebrew (SDBH, CC BY-SA
+**Open, for two sources.** ORACC's Assyrian corpora (SAAo's eponym
+lists, RIAo and RINAP) were admitted on 2026-12-05 for track
+[B4](registrations/B4-assyrian-eponym-dates.md). The UBS Dictionary of Biblical Hebrew (SDBH, CC BY-SA
 4.0) was admitted on 2026-11-16, for research only. Its three files are
 pinned in [`manifest.toml`](manifest.toml) by the sha256 measured at the first
 fetch (2026-11-27), after its first track's registration merged. Registrations
