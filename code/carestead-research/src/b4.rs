@@ -198,6 +198,43 @@ pub fn v2(c: &Corpus, k: &Count) -> (usize, usize, usize) {
     (cand, found, adj)
 }
 
+/// A composite's year lines' positions by their first name (PN or RN).
+fn name_positions(lines: &[Line]) -> BTreeMap<String, Vec<usize>> {
+    let mut m: BTreeMap<String, Vec<usize>> = BTreeMap::new();
+    for (i, l) in lines.iter().filter(|l| !l.is_subline()).enumerate() {
+        if let Some(w) = first_name(l) {
+            m.entry(w.cf().to_string()).or_default().push(i);
+        }
+    }
+    m
+}
+
+/// B5's V2 for one manuscript family: (candidate pairs, found, adjacent).
+/// A candidate is two consecutive lines whose first word is a name by lemma
+/// (PN or RN); found means both names are in the composite.
+#[must_use]
+pub fn v2_family(c: &Corpus, prefix: &str, composite: &[Line]) -> (usize, usize, usize) {
+    let pos = name_positions(composite);
+    let (mut cand, mut found, mut adj) = (0, 0, 0);
+    for (d, lines) in c.manuscripts.iter().filter(|(d, _)| d.starts_with(prefix)) {
+        let _ = d;
+        let heads: Vec<Option<&Word>> = lines
+            .iter()
+            .map(|l| l.words.first().filter(|w| w.is_name()))
+            .collect();
+        for w in heads.windows(2) {
+            let (Some(a), Some(b)) = (w[0], w[1]) else { continue };
+            cand += 1;
+            let (Some(pa), Some(pb)) = (pos.get(a.cf()), pos.get(b.cf())) else { continue };
+            found += 1;
+            if pa.iter().any(|i| pb.contains(&(i + 1))) {
+                adj += 1;
+            }
+        }
+    }
+    (cand, found, adj)
+}
+
 /// The Chronicle's groups with their years: the year line's first name, at
 /// the occurrence nearest the year after the previous group's; a group with
 /// no usable name takes the next year down.
@@ -478,6 +515,7 @@ pub fn calibrate(
     texts: &[KingText<'_>],
     chron: &[(i32, Vec<&Line>)],
     reign: Option<Span>,
+    unique_places: bool,
 ) -> (Vec<(i32, i32, String)>, Option<i32>) {
     let mut palus: Vec<(i32, String)> = Vec::new();
     let mut dated: Vec<(i32, String)> = Vec::new();
@@ -515,6 +553,14 @@ pub fn calibrate(
         {
             dated.push((*y, p));
         }
+    }
+    if unique_places {
+        let one = |v: &[(i32, String)], p: &str| {
+            v.iter().filter(|x| x.1 == p).map(|x| x.0).collect::<BTreeSet<_>>().len() == 1
+        };
+        let (pc, dc) = (palus.clone(), dated.clone());
+        palus.retain(|x| one(&pc, &x.1));
+        dated.retain(|x| one(&dc, &x.1));
     }
     let mut pairs = Vec::new();
     for (n, p) in &palus {
@@ -554,6 +600,33 @@ pub enum Rules {
 /// fixed source texts (empty: every text of the king naming it).
 type Event = (&'static str, &'static str, &'static [&'static str], Rules, &'static [&'static str]);
 
+/// Which track's rules a run applies. B4's are frozen as registered; B5
+/// (bible/share-alike/registrations/B5-assyrian-eponym-dates-split.md)
+/// changes V2, the name rule and R3's place match.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Config {
+    pub track: &'static str,
+    /// B5: V2a (List manuscripts against the List) and V2b (Chronicle
+    /// manuscripts against the Chronicle), names by lemma.
+    pub split_v2: bool,
+    /// B5: a calibration place must take one palû number and one year.
+    pub unique_places: bool,
+}
+
+/// B4, as registered.
+pub const B4: Config = Config {
+    track: "B4",
+    split_v2: false,
+    unique_places: false,
+};
+
+/// B5, as registered.
+pub const B5: Config = Config {
+    track: "B5",
+    split_v2: true,
+    unique_places: true,
+};
+
 /// Everything the run computed.
 #[derive(Clone, Debug, Default)]
 pub struct Run {
@@ -570,21 +643,37 @@ fn has_any(lines: &[Line], cfs: &[&str]) -> bool {
 }
 
 /// Run B4 and write its report.
-#[allow(clippy::too_many_lines)]
 #[must_use]
 pub fn run(c: &Corpus) -> Run {
+    run_with(c, B4)
+}
+
+#[allow(clippy::cast_precision_loss)]
+fn pct(adj: usize, found: usize) -> f64 {
+    if found == 0 { 0.0 } else { adj as f64 / found as f64 }
+}
+
+/// Run B4 or B5 and write its report.
+#[allow(clippy::too_many_lines)]
+#[must_use]
+pub fn run_with(c: &Corpus, cfg: Config) -> Run {
     let mut r = String::new();
     let mut out = Run::default();
     let k = count(c);
     let ys = years(&k);
     let (v1ok, v1n, v1d, v1bad) = v1(&k);
     let (cand, found, adj) = v2(c, &k);
-    #[allow(clippy::cast_precision_loss)]
-    let rate = if found == 0 { 0.0 } else { adj as f64 / found as f64 };
-    let v2ok = found > 0 && rate >= 0.95;
+    let rate = pct(adj, found);
+    let fa = v2_family(c, "SAAS 2 A", &c.list);
+    let fb2 = v2_family(c, "SAAS 2 B", &c.chronicle);
+    let v2ok = if cfg.split_v2 {
+        fa.1 > 0 && pct(fa.2, fa.1) >= 0.95 && fb2.1 > 0 && pct(fb2.2, fb2.1) >= 0.95
+    } else {
+        found > 0 && rate >= 0.95
+    };
     out.v1 = v1ok;
     out.v2 = v2ok;
-    let _ = writeln!(r, "# Track B4 run\n");
+    let _ = writeln!(r, "# Track {} run\n", cfg.track);
     let _ = writeln!(r, "## V\n");
     let _ = writeln!(
         r,
@@ -595,12 +684,24 @@ pub fn run(c: &Corpus) -> Run {
     for b in v1bad.iter().take(20) {
         let _ = writeln!(r, "  * {b}");
     }
-    let _ = writeln!(
-        r,
-        "* V2: {cand} candidate pairs, {found} with both names in the composite, {adj} adjacent there in order ({:.1}%, bar 95%): {}",
-        rate * 100.0,
-        if v2ok { "PASS" } else { "FAIL" }
-    );
+    if cfg.split_v2 {
+        for (name, (cand, found, adj)) in [("V2a (List manuscripts against the List)", fa), ("V2b (Chronicle manuscripts against the Chronicle)", fb2)] {
+            let p = pct(adj, found);
+            let _ = writeln!(
+                r,
+                "* {name}: {cand} candidate pairs, {found} with both names in the composite, {adj} adjacent there in order ({:.1}%, bar 95%): {}",
+                p * 100.0,
+                if found > 0 && p >= 0.95 { "PASS" } else { "FAIL" }
+            );
+        }
+    } else {
+        let _ = writeln!(
+            r,
+            "* V2: {cand} candidate pairs, {found} with both names in the composite, {adj} adjacent there in order ({:.1}%, bar 95%): {}",
+            rate * 100.0,
+            if v2ok { "PASS" } else { "FAIL" }
+        );
+    }
     let chron = chronicle_years(c, &ys);
     let ks = kings(c, &k);
     let reigns = reigns(&ks, &chron);
@@ -623,7 +724,7 @@ pub fn run(c: &Corpus) -> Run {
     let mut offsets: BTreeMap<String, Option<i32>> = BTreeMap::new();
     let _ = writeln!(r, "\n## V3 calibration (D3)\n");
     for (kcf, texts) in &by_king {
-        let (pairs, off) = calibrate(texts, &chron, reigns.get(kcf).map(|g| g.span));
+        let (pairs, off) = calibrate(texts, &chron, reigns.get(kcf).map(|g| g.span), cfg.unique_places);
         let _ = writeln!(
             r,
             "* {kcf}: {} pair(s), offset {}",
@@ -841,6 +942,120 @@ pub fn run(c: &Corpus) -> Run {
     out
 }
 
+/// `bible/share-alike/manifest.toml`: the five bundles B4 and B5 read.
+pub const BUNDLES: [(&str, &str); 5] = [
+    ("saao-saas2.zip", "ed724a8fd80dcb8d1691e4af6df10d5077360a5df6dffbc51de4adde88d31547"),
+    ("riao-ria5.zip", "360910d056d94b49c6d37fdbe8e06b8593b9d2011a892e36503c29e7449e933f"),
+    ("rinap-rinap1.zip", "0c3c9f23002e0fed22b6498a898bb1199968be30760d244fdb8e0c3ed877c124"),
+    ("rinap-rinap2.zip", "fc753e90bb736479354bdc80ccf013053585786cd5755e6fc6ef8fd6838cf2b1"),
+    ("rinap-rinap3.zip", "d8041d9c9fdef51402d7470b0b64993545dda65a1838f3a389620d9e548fc98c"),
+];
+
+const FILES: &str = include_str!("../b4-files.tsv");
+
+const PROJECTS: [&str; 4] = ["riao/ria5", "rinap/rinap1", "rinap/rinap2", "rinap/rinap3"];
+
+/// Read the pinned corpus from `dir` (the bundles, and their extracted
+/// files under `x/`), checking every bundle and file against its pin.
+/// Returns the corpus, the number of files verified and the number of
+/// royal inscriptions that were empty or unreadable.
+///
+/// # Errors
+///
+/// A missing or mis-hashed bundle or file, or an unreadable composite.
+pub fn load(dir: &std::path::Path) -> Result<(Corpus, usize, usize), String> {
+    use crate::{oracc, pin};
+    for (f, h) in BUNDLES {
+        pin::read_verified(&dir.join(f), h)?;
+    }
+    let mut files: BTreeMap<&str, Vec<u8>> = BTreeMap::new();
+    for row in FILES.lines().filter(|l| !l.starts_with('#')).skip(1) {
+        let mut c = row.split('\t');
+        let (Some(p), Some(_), Some(h)) = (c.next(), c.next(), c.next()) else {
+            return Err(format!("b4-files.tsv: bad row {row}"));
+        };
+        files.insert(p, pin::read_verified(&dir.join("x").join(p), h)?);
+    }
+    let get = |p: &str| files.get(p).ok_or_else(|| format!("{p}: not pinned"));
+    let text = |p: &str| -> Result<Vec<Line>, String> { oracc::lines(get(p)?) };
+    let list = text("saao/saas2/corpusjson/Q004243.json")?;
+    let chronicle = text("saao/saas2/corpusjson/Q007771.json")?;
+    let saas2 = oracc::catalogue(get("saao/saas2/catalogue.json")?)?;
+    let mut manuscripts = Vec::new();
+    for (id, e) in &saas2 {
+        if id.starts_with('Q') {
+            continue;
+        }
+        if let Ok(l) = text(&format!("saao/saas2/corpusjson/{id}.json")) {
+            manuscripts.push((e.designation.clone(), l));
+        }
+    }
+    let mut texts = Vec::new();
+    let mut unreadable = 0;
+    for proj in PROJECTS {
+        let cat = oracc::catalogue(get(&format!("{proj}/catalogue.json"))?)?;
+        for (id, e) in cat {
+            let p = format!("{proj}/corpusjson/{id}.json");
+            if !files.contains_key(p.as_str()) {
+                continue;
+            }
+            match oracc::lines(get(&p)?) {
+                Ok(l) => texts.push((id, e, l)),
+                Err(_) => unreadable += 1,
+            }
+        }
+    }
+    let n = files.len();
+    Ok((Corpus { list, chronicle, manuscripts, texts }, n, unreadable))
+}
+
+/// B5's unit count, made by the run's own rules and reading no outcome:
+/// V2's candidate and found pairs (never adjacency), the number of
+/// calibration pairs per king (never their years or offsets), and each
+/// event's source texts.
+#[must_use]
+pub fn units(c: &Corpus, cfg: Config) -> String {
+    let mut r = String::new();
+    let k = count(c);
+    let ys = years(&k);
+    let fa = v2_family(c, "SAAS 2 A", &c.list);
+    let fb = v2_family(c, "SAAS 2 B", &c.chronicle);
+    let _ = writeln!(r, "# Track {} unit count\n", cfg.track);
+    let _ = writeln!(r, "* List year lines: {}", k.rows.len());
+    let _ = writeln!(r, "* V2a (List manuscripts): {} candidate pairs, {} with both names in the List", fa.0, fa.1);
+    let _ = writeln!(r, "* V2b (Chronicle manuscripts): {} candidate pairs, {} with both names in the Chronicle", fb.0, fb.1);
+    let chron = chronicle_years(c, &ys);
+    let ks = kings(c, &k);
+    let reigns = reigns(&ks, &chron);
+    let mut by_king: BTreeMap<String, Vec<KingText<'_>>> = BTreeMap::new();
+    for (id, e, lines) in &c.texts {
+        let Some(kg) = king_for(&ks, &e.ruler) else { continue };
+        let dates = r2_dates(lines, &ys, reigns.get(&kg.cf).map(|g| g.span));
+        by_king.entry(kg.cf.clone()).or_default().push((id.as_str(), lines.as_slice(), dates));
+    }
+    for (kcf, texts) in &by_king {
+        let (pairs, _) = calibrate(texts, &chron, reigns.get(kcf).map(|g| g.span), cfg.unique_places);
+        let dated = texts.iter().filter(|t| !t.2.is_empty()).count();
+        let _ = writeln!(r, "* {kcf}: {} texts, {dated} with an R2 date, {} calibration pair(s)", texts.len(), pairs.len());
+    }
+    for (name, ruler, cfs) in [
+        ("E1", "Shalmaneser III", &["Ah-abi"][..]),
+        ("E2", "Shalmaneser III", &["Iaua"][..]),
+        ("E3", "Adad-nerari III", &["Iuʾasu"][..]),
+        ("E4", "Tiglath-pileser III", &["Menaheme"][..]),
+        ("E5", "Sargon II", &["Samerina"][..]),
+        ("E7", "Sennacherib", &["Hazaqi-Yau", "Ursalimmu"][..]),
+    ] {
+        let n = c
+            .texts
+            .iter()
+            .filter(|(_, e, l)| e.ruler == ruler && has_any(l, cfs))
+            .count();
+        let _ = writeln!(r, "* {name}: {n} text(s) of {ruler} naming {}", cfs.join(" or "));
+    }
+    r
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -954,7 +1169,7 @@ mod tests {
         let k = count(&c);
         let chron = chronicle_years(&c, &years(&k));
         let texts = vec![("t", l0.as_slice(), Vec::new())];
-        let (pairs, off) = calibrate(&texts, &chron, Some(Span { hi: 765, lo: 760 }));
+        let (pairs, off) = calibrate(&texts, &chron, Some(Span { hi: 765, lo: 760 }), false);
         assert_eq!(pairs.len(), 1);
         assert_eq!(off, Some(765));
     }
@@ -975,6 +1190,38 @@ mod tests {
         assert_eq!(r["K1"].hi_from, "own year-count note");
         assert_eq!(r["K1"].span.hi, 810);
         assert_ne!(r["K2"].hi_from, "own year-count note");
+    }
+
+    #[test]
+    fn v2_family_reads_names_by_lemma_against_its_own_composite() {
+        let mut c = corpus();
+        c.manuscripts = vec![
+            ("SAAS 2 A01".into(), vec![line("1", vec![w("A", "PN")]), line("2", vec![w("B", "PN")])]),
+            ("SAAS 2 B01".into(), vec![line("1", vec![w("B", "PN")]), line("2", vec![w("Šamaš", "DN")]), line("3", vec![w("C", "PN")])]),
+        ];
+        // A01's pair (A, B) is adjacent in the List.
+        assert_eq!(v2_family(&c, "SAAS 2 A", &c.list), (1, 1, 1));
+        // B01's lines are B, a god's name, C: no pair of two names.
+        assert_eq!(v2_family(&c, "SAAS 2 B", &c.chronicle), (0, 0, 0));
+    }
+
+    #[test]
+    fn a_place_with_two_palu_numbers_does_not_calibrate() {
+        let mut d3 = w("3", "NU");
+        d3.form = "3".into();
+        let mut d4 = w("4", "NU");
+        d4.form = "4".into();
+        let l = vec![
+            line("1", vec![d3, w("palû", "N"), w("ana", "PRP"), w("Arpadda", "SN")]),
+            line("2", vec![d4, w("palû", "N"), w("ana", "PRP"), w("Arpadda", "SN")]),
+        ];
+        let c = corpus();
+        let k = count(&c);
+        let chron = chronicle_years(&c, &years(&k));
+        let texts = vec![("t", l.as_slice(), Vec::new())];
+        let reign = Some(Span { hi: 765, lo: 760 });
+        assert_eq!(calibrate(&texts, &chron, reign, false).0.len(), 2);
+        assert!(calibrate(&texts, &chron, reign, true).0.is_empty());
     }
 
     #[test]
