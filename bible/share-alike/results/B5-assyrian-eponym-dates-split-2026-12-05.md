@@ -33,8 +33,10 @@ The counted units match the registration's unit count exactly (830 and 817;
 
 * **Neither manuscript family meets the 95% bar against its own composite.**
   Splitting by family, the design fix B5 was registered to make, did not
-  lift either above it. The pooled rate in B4 was 94.9%. The two families
-  come out on either side of that, both under the bar.
+  lift either above it. Both rates (93.8% and 94.7%) are also below B4's
+  pooled 94.9%. B4 counted its pairs by a different name rule (746 ASCII
+  candidates against the List only), so the rates are not directly
+  comparable.
 * **About one adjacent pair in 16 in the List manuscripts, and one in 19 in
   the Chronicle manuscripts, is not adjacent in Millard's composite.** That
   is either real variation between the copies, or the limit of reading a
