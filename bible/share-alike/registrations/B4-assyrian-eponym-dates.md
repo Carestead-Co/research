@@ -207,7 +207,7 @@ against the design.
 | E4 | Menahem of Samaria's tribute (Menaheme, king of Israel) | every Tiglath-pileser III text naming him: 14, 27, 32, 35, and two without a RINAP number (`Q006329`, `Q006330`), six in all | R4 (summary lists) |
 | E5 | Samaria taken (Samerina), as Sargon II claims it | Sargon II 001, 007, 008, 009 | R3 if the text gives a palû and Sargon calibrates, else R4 |
 | E6 | Sennacherib's accession | the Chronicle | every line naming Sennacherib with `kussû` + `ašābu` or with `māru` + `šarru` (the son of the king), within 3 lines after a line with `dâku`/`dīku` (killed). E6 is its year line's year when one line matches, and the span covering every match when more than one does (as R5) |
-| E7 | Sennacherib's campaign against Hezekiah (Hazaqi-Yau, Ursalimmu) | RINAP 3, every text with a `līmu` date | bracket (Y0, Y1] below |
+| E7 | Sennacherib's campaign against Hezekiah (Hazaqi-Yau, Ursalimmu) | RINAP 3, every text with a `līmu` date | the span Y0 down to Y1, both included (below) |
 
 **E7's bracket** (BC, so later in time is a smaller number).
 
