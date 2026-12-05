@@ -1,8 +1,8 @@
-# Results: track B4, the years the Assyrian sources give for Israel's and Judah's contacts with Assyria: no-answer, the answer was not computed (V2 manuscript agreement under its bar) (2026-12-05)
+# Results: track B4, the years the Assyrian sources give for Israel's and Judah's contacts with Assyria: no-answer, the answer was not computed (V2 manuscript agreement 94.9%, bar 95%) (2026-12-05)
 
 The run validates first. Its second validity gate, V2, failed: the eponym
-manuscripts agree with Millard's composite on 94.4% of adjacent name pairs,
-against a bar of 95%. Under the registration, **no claim (C1-C6) is read**,
+manuscripts agree with Millard's composite on 94.9% of adjacent name pairs
+(693 of 730), against a bar of 95%. Under the registration, **no claim (C1-C6) is read**,
 and no year below may be cited as this track's finding.
 
 Registration: [`../registrations/B4-assyrian-eponym-dates.md`](../registrations/B4-assyrian-eponym-dates.md)
@@ -16,21 +16,29 @@ the repository, with sha256 `9aad26e133c96e1ca399725da64d43d0832f36e0129bf23a362
 | Gate | Bar | Measured | Result |
 |---|---|---|---|
 | V1, continuity and anchor | 100% | the eclipse eponym is Bur-Sagale; the count from it equals the label on 262 of 262 List year lines | pass |
-| V2, manuscripts against the composite | 95% of found pairs | 1,007 of 1,067 found pairs adjacent in order (94.4%) | **fail** |
+| V2, manuscripts against the composite | 95% of found pairs | 693 of 730 found pairs adjacent in order (94.9%), on the registered 746 candidates | **fail** |
 | V3, palû calibration | per king | only Tiglath-pileser III calibrates (3 pairs, one offset). Shalmaneser III's 24 pairs disagree, and Sargon II's 7 disagree | descriptive |
 
-## A discrepancy between the registered count and the run, disclosed
+## A post-run correction to the code, disclosed
 
-* **The registration counted 746 candidate pairs for V2.** The counting
-  script matched a name's first letter against `[A-Z]`, so it left out names
-  beginning with a non-ASCII capital (Š, Ṣ, Ṭ).
-* **The run code tests any capital,** so it found 1,094 candidates.
-* **Measured after the run, on the registered 746-pair population:** 693 of
-  730 found pairs are adjacent, 94.9%.
+The first run's code differed from the registration in four places. Peer
+review found them on this PR. The code was corrected to the registration
+and run again. The outcome is the same: V2 fails both times.
 
-V2 fails under both readings, so the discrepancy does not change the
-outcome. It is reported so that the next track counts with the same rule it
-runs.
+1. **V2's population.** The first run counted pairs whose first name began
+   with any capital: 1,094 candidates, 94.4%. The registration's 746 came
+   from a count that used an ASCII `A`-`Z` rule. The corrected code uses that
+   rule and finds exactly 746: 94.9%.
+2. **E1, E3 and E5 read every text naming the person.** The events table
+   fixes their source texts (E1: Kurkh; E3: Tell al-Rimah; E5: Sargon II 001,
+   007, 008 and 009). The corrected code reads only those.
+3. **E7's Y1 took each Judah text's last eponym date.** The registration
+   defines it as the largest (earliest) date. Corrected.
+4. **D2's site spans kept only each text's last date.** Corrected.
+
+The corrections touch only rules that are read after V2 passes, and V2's own
+rule now matches the registered count. Nothing was tuned toward a result: the
+same bar fails under every version.
 
 ## What this does and does not show
 
@@ -39,7 +47,7 @@ runs.
   are not given here.
 * **V1 passed.** The edition's year count is continuous and agrees with a
   count made without reading its labels.
-* **V2's shortfall is about 60 adjacent pairs.** In those pairs, a
+* **V2's shortfall is 37 adjacent pairs.** In those pairs, a
   manuscript's neighbouring names are not neighbours in the composite. That
   is either real disagreement among the manuscripts or a limit of the
   first-word name rule. This track cannot tell which.
@@ -51,7 +59,8 @@ runs.
 A follow-up would be a new track with its own registration, and that is the
 owner's call. Three changes would address what this run showed:
 
-* **Count units with the same rule the code runs.**
+* **Count units with the same rule the code runs.** This run's first
+  version did not.
 * **Separate the eponym-list manuscripts (A) from the chronicle manuscripts
   (B) in V2.** The chronicle's line-initial words are not always names.
 * **Tighten R3's place match.** Repeated campaigns to the same place (Que,

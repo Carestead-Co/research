@@ -169,8 +169,10 @@ pub fn years(k: &Count) -> BTreeMap<String, Vec<i32>> {
     m
 }
 
+/// V2's candidate rule, as the registered unit count applied it: the
+/// citation form begins with an ASCII capital `A`-`Z`.
 fn starts_upper(w: &Word) -> bool {
-    w.cf().chars().next().is_some_and(char::is_uppercase)
+    w.cf().chars().next().is_some_and(|c| c.is_ascii_uppercase())
 }
 
 /// V2: (candidate pairs, pairs found in the composite, found pairs adjacent).
@@ -517,6 +519,10 @@ pub enum Rules {
     Reign,
 }
 
+/// An event row: name, king, the names that mark it, its rules, and its
+/// fixed source texts (empty: every text of the king naming it).
+type Event = (&'static str, &'static str, &'static [&'static str], Rules, &'static [&'static str]);
+
 /// Everything the run computed.
 #[derive(Clone, Debug, Default)]
 pub struct Run {
@@ -601,21 +607,32 @@ pub fn run(c: &Corpus) -> Run {
 
     // Events E1-E5.
     let ruler_cf = |name: &str| king_for(&ks, name).map(|x| x.cf.clone()).unwrap_or_default();
-    let events: [(&'static str, &str, &[&str], Rules); 5] = [
-        ("E1 Ahab at Qarqar", "Shalmaneser III", &["Ah-abi"], Rules::All),
-        ("E2 Jehu's tribute", "Shalmaneser III", &["Iaua"], Rules::PaluOrReign),
-        ("E3 Joash's tribute", "Adad-nerari III", &["Iuʾasu"], Rules::Reign),
-        ("E4 Menahem's tribute", "Tiglath-pileser III", &["Menaheme"], Rules::Reign),
-        ("E5 Samaria under Sargon II", "Sargon II", &["Samerina", "Samerinayu"], Rules::PaluOrReign),
+    // The events table fixes E1's, E3's and E5's source texts; E2 and E4
+    // take every text of the king naming the person.
+    let events: [Event; 5] = [
+        ("E1 Ahab at Qarqar", "Shalmaneser III", &["Ah-abi"], Rules::All, &["Q004607"]),
+        ("E2 Jehu's tribute", "Shalmaneser III", &["Iaua"], Rules::PaluOrReign, &[]),
+        ("E3 Joash's tribute", "Adad-nerari III", &["Iuʾasu"], Rules::Reign, &["Q004755"]),
+        ("E4 Menahem's tribute", "Tiglath-pileser III", &["Menaheme"], Rules::Reign, &[]),
+        (
+            "E5 Samaria under Sargon II",
+            "Sargon II",
+            &["Samerina", "Samerinayu"],
+            Rules::PaluOrReign,
+            &["Q006482", "Q006488", "Q006489", "Q006490"],
+        ),
     ];
     let _ = writeln!(r, "\n## Events\n");
-    for (name, ruler, cfs, rules) in events {
+    for (name, ruler, cfs, rules, only) in events {
         let kcf = ruler_cf(ruler);
         let reign = reigns.get(&kcf).copied();
         let fallback = reign.is_some_and(Reign::uses_fallback);
         let reign = reign.map(|g| g.span);
         let mut got: Vec<Dated> = Vec::new();
         for (id, _, lines) in &c.texts {
+            if !only.is_empty() && !only.contains(&id.as_str()) {
+                continue;
+            }
             let Some((_, _, dates)) = by_king
                 .get(&kcf)
                 .and_then(|v| v.iter().find(|(t, _, _)| *t == id.as_str()))
@@ -693,9 +710,9 @@ pub fn run(c: &Corpus) -> Run {
     let senn = ruler_cf("Sennacherib");
     let mut judah: Vec<(i32, &str)> = Vec::new();
     for (id, lines, dates) in by_king.get(&senn).map(Vec::as_slice).unwrap_or_default() {
-        let Some(last) = dates.last() else { continue };
+        let Some(first) = dates.iter().map(|d| d.1).max() else { continue };
         if has_any(lines, &["Hazaqi-Yau", "Ursalimmu"]) {
-            judah.push((last.1, id));
+            judah.push((first, id));
         }
     }
     let y1 = judah.iter().map(|x| x.0).max();
@@ -758,16 +775,12 @@ pub fn run(c: &Corpus) -> Run {
         );
     }
     // D2: provenance.
-    let mut prov: BTreeMap<(String, String), Vec<i32>> = BTreeMap::new();
+    let mut prov: BTreeMap<(String, String), Vec<Vec<i32>>> = BTreeMap::new();
     for (kcf, texts) in &by_king {
         for (id, _, dates) in texts {
             if let Some(e) = c.texts.iter().find(|t| t.0 == *id).map(|t| &t.1) {
                 let v = prov.entry((kcf.clone(), e.provenience.clone())).or_default();
-                if let Some(d) = dates.last() {
-                    v.push(d.1);
-                } else {
-                    v.push(i32::MIN);
-                }
+                v.push(dates.iter().map(|d| d.1).collect());
             }
         }
     }
@@ -775,12 +788,13 @@ pub fn run(c: &Corpus) -> Run {
         if kcf != &senn && kcf != &ruler_cf("Sargon II") {
             continue;
         }
-        let dated: Vec<i32> = v.iter().copied().filter(|y| *y != i32::MIN).collect();
+        let dated_texts = v.iter().filter(|d| !d.is_empty()).count();
+        let dated: Vec<i32> = v.iter().flatten().copied().collect();
         let _ = writeln!(
             r,
             "* D2 {kcf} at {p}: {} text(s), {} eponym-dated{}",
             v.len(),
-            dated.len(),
+            dated_texts,
             if dated.is_empty() {
                 String::new()
             } else {
