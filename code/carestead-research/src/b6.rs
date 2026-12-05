@@ -56,7 +56,12 @@ pub fn audit(c: &Corpus, family: &'static str, prefix: &str, composite: &[Line])
     let mut out = Vec::new();
     for (d, lines) in c.manuscripts.iter().filter(|(d, _)| d.starts_with(prefix)) {
         let hs = heads(lines);
-        let in_ms: BTreeSet<&str> = hs.iter().flatten().map(|w| w.cf()).collect();
+        // A line's first name (PN or RN), wherever it falls on the line, as
+        // the registration's DISPLACE rule reads it.
+        let in_ms: BTreeSet<&str> = lines
+            .iter()
+            .filter_map(|l| l.words.iter().find(|w| w.is_name()).map(Word::cf))
+            .collect();
         for w in hs.windows(2) {
             let (Some(a), Some(b)) = (w[0], w[1]) else { continue };
             cand += 1;
@@ -214,5 +219,16 @@ mod tests {
         assert_eq!(pairs[0].class, Class::Displace);
         // C,B inverts.
         assert_eq!(pairs[1].class, Class::Invert);
+    }
+
+    #[test]
+    fn a_skipped_name_later_on_a_line_still_counts_as_present() {
+        // A,C skips B; B is the first name of a line that opens with another word.
+        let mut c = corpus(&["A", "C"]);
+        let mut formula = w("ina");
+        formula.pos = "PRP".into();
+        c.manuscripts[0].1.push(Line { label: "9".into(), words: vec![formula, w("B")] });
+        let (_, _, _, pairs) = audit(&c, "List", "SAAS 2 A", &c.list);
+        assert_eq!(pairs[0].class, Class::Displace);
     }
 }
