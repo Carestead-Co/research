@@ -199,7 +199,7 @@ pub fn v2(c: &Corpus, k: &Count) -> (usize, usize, usize) {
 }
 
 /// A composite's year lines' positions by their first name (PN or RN).
-fn name_positions(lines: &[Line]) -> BTreeMap<String, Vec<usize>> {
+pub fn name_positions(lines: &[Line]) -> BTreeMap<String, Vec<usize>> {
     let mut m: BTreeMap<String, Vec<usize>> = BTreeMap::new();
     for (i, l) in lines.iter().filter(|l| !l.is_subline()).enumerate() {
         if let Some(w) = first_name(l) {
