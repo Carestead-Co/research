@@ -115,8 +115,9 @@ guide word (`gw`). An unlemmatised sign group counts as a word with no `cf`.
 * The anchor is the composite Eponym Chronicle's (`Q007771`) year line that
   holds the lemma `antalû` (eclipse) together with `Šamaš`. Its first
   personal name is the anchor eponym.
-* The anchor eponym's line in the list is year 763. A year line k lines
-  before it is 763 + k, and k lines after it is 763 - k.
+* The anchor eponym's line in the List is year 763. Only year lines are
+  counted: the n-th year line above the anchor is 763 + n, and the n-th
+  below it is 763 - n. A sub-line between two year lines is not counted.
 * A name that is eponym more than once takes the occurrence the rule in use
   names; otherwise the one nearest the event's reign.
 
@@ -230,11 +231,15 @@ inscription or tribute list is always placed by R4 (see the counter-readings).
 
 ## The claims
 
-Each claim is read only if V1 and V2 pass. Each gets one of three outcomes:
+Each claim is read only if V1 and V2 pass. Each gets one of four outcomes:
 
 * **confirmed:** the rule gives one year and it is the year below;
 * **consistent, not pinned:** the rule gives a range that contains the year;
-* **contradicted:** the year is outside what the rule gives.
+* **contradicted:** the rule gives a year or range, and the year is outside
+  it;
+* **not dated:** the rule gives no year and no range (for example, E7 with no
+  Y0). The claim is not read. Not dated is an abstention, never evidence
+  against the year.
 
 Every year is conditional on the 763 eclipse.
 
