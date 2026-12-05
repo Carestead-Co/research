@@ -122,9 +122,11 @@ guide word (`gw`). An unlemmatised sign group counts as a word with no `cf`.
 
 **R2, eponym-dated events.**
 
-* An event line within 25 lines after a line holding `līmu` followed by a
-  personal name is dated to that name's year.
-* If the name occurs twice in the list, take the earliest occurrence that is
+* A line holding `līmu` followed by a personal or royal name dates that line.
+* An event line is dated by the **nearest** such line at or before it, if
+  that line is at most 25 lines before it. A farther `līmu` line never dates
+  it.
+* If the name occurs twice in the List, take the earliest occurrence that is
   inside the reign (R4) and not earlier than the text's previous R2 date.
 
 **R3, palû-dated events.**
@@ -162,10 +164,18 @@ successor's accession:
   throne) naming him;
 * or the Chronicle has a sub-line `N šattu <king>` (N years) under the year
   line for year E, which gives the reign E + N - 1 down to E;
-* a bound neither gives is the nearest bound the data does give: the upper
-  bound is the year after the previous king's last eponym year, and the lower
-  bound is the year before the next king's first eponym year (a king's eponym
-  year is a List year line whose name is an RN).
+* a bound neither gives comes from the neighbouring king, in this order:
+  * the upper bound is the year the previous king's reign ends by his own
+    `N šattu` note (the throne can change hands within that year);
+  * failing that, it is the year after the previous king's last eponym year;
+  * the lower bound is taken the same way from the next king: his accession
+    or his `N šattu` span, then the year before his first eponym year.
+
+  A king's eponym year is a List year line whose name is an RN.
+* An eponym-year fallback can sit years inside the true reign, so it only
+  ever widens a bracket. The report names, for each event placed by R4, which
+  kind of bound each end came from. A claim that is consistent only because
+  of a fallback bound says so.
 
 An event with no R2 or R3 date is placed in its king's reign. A summary
 inscription or tribute list is always placed by R4 (see the counter-readings).
@@ -175,9 +185,9 @@ inscription or tribute list is always placed by R4 (see the counter-readings).
 | # | Event | Source texts (ORACC ids) | Rule |
 |---|---|---|---|
 | E1 | Ahab of Israel at Qarqar (Ah-abi Sirʾalayu) | RIAo Shalmaneser III 002 (Kurkh), `Q004607` | R2 |
-| E2 | Jehu's tribute (Iaua) | Shalmaneser III 008, 010, 012, 016, 088 | R3, else R4 |
+| E2 | Jehu's tribute (Iaua) | every Shalmaneser III text naming him: 008, 010, 012, 016, 088 | R3, else R4 |
 | E3 | Joash of Samaria's tribute (Iuʾasu Samerinayu) | Adad-nerari III 07 (Tell al-Rimah) | R4 |
-| E4 | Menahem of Samaria's tribute (Menaheme) | Tiglath-pileser III 14, 27, 32, 35 | R4 (summary lists) |
+| E4 | Menahem of Samaria's tribute (Menaheme, king of Israel) | every Tiglath-pileser III text naming him: 14, 27, 32, 35, and two without a RINAP number (`Q006329`, `Q006330`), six in all | R4 (summary lists) |
 | E5 | Samaria taken (Samerina), as Sargon II claims it | Sargon II 001, 007, 008, 009 | R3 if the text gives a palû and Sargon calibrates, else R4 |
 | E6 | Sennacherib's accession | the Chronicle | the year line with Sennacherib and `kussû`/`ašābu` or `māru šarri` (the son of the king), within 3 lines of Sargon's death (`dâku`) |
 | E7 | Sennacherib's campaign against Hezekiah (Hazaqi-Yau, Ursalimmu) | RINAP 3, every text with a `līmu` date | bracket (Y0, Y1] below |
