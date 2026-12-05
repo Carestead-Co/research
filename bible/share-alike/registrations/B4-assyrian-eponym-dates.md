@@ -177,7 +177,9 @@ inclusive at both ends:
   * failing that, it is the previous king's last eponym year (he was king
     then, and the throne can have changed hands that year);
   * the lower bound is taken the same way from the next king: his accession
-    or the first year of his `N šattu` span, then his first eponym year.
+    or the latest reading of the start of his `N šattu` span (E + N - 1,
+    which keeps the shared succession year inside this king's bracket), then
+    his first eponym year.
 
   A king's eponym year is a List year line whose name is his RN. A king is
   identified by his RN citation form, which carries his regnal numeral:
@@ -213,18 +215,19 @@ against the design.
 | E4 | Menahem of Samaria's tribute (Menaheme, king of Israel) | every Tiglath-pileser III text naming him: 14, 27, 32, 35, and two without a RINAP number (`Q006329`, `Q006330`), six in all | R4 (summary lists) |
 | E5 | Samaria taken (Samerina), as Sargon II claims it | Sargon II 001, 007, 008, 009 | R3 if the text gives a palû and Sargon calibrates, else R4 |
 | E6 | Sennacherib's accession | the Chronicle | every line naming Sennacherib with `kussû` + `ašābu` or with `māru` + `šarru` (the son of the king), within 3 lines after a line with `dâku`/`dīku` (killed). E6 is its year line's year when one line matches, and the span covering every match when more than one does (as R5) |
-| E7 | Sennacherib's campaign against Hezekiah (Hazaqi-Yau, Ursalimmu) | RINAP 3, every text with a `līmu` date | the span Y0 down to Y1, both included (below) |
+| E7 | Sennacherib's campaign against Hezekiah (Hazaqi-Yau, Ursalimmu) | RINAP 3, every text with a `līmu` date | Sennacherib's accession down to Y1, both included (below) |
 
 **E7's bracket** (BC, so later in time is a smaller number).
 
 * Y1 is the largest R2 year (the earliest in time) of any text naming
   Hazaqi-Yau or Ursalimmu. The campaign happened in Y1 or before it, so its
   year is at least Y1.
-* Y0 is the smallest R2 year among texts dated before Y1 (larger than Y1)
-  that narrate campaigns (have `girru`, campaign) and name neither. The
-  campaign happened no earlier than Y0: it can fall later in the same year as
-  that text.
-* E7 is Y1 up to Y0. It is not dated when no such Y0 exists.
+* The other end is Sennacherib's accession: R4's upper bound for his reign.
+  An earlier campaign text that names neither Hezekiah nor Jerusalem is
+  **not** used as a bound: it may report only its own year's campaign, so it
+  cannot show the Judah campaign had not happened yet.
+* E7 is Sennacherib's accession year down to Y1. It is not dated when no
+  text naming Hazaqi-Yau or Ursalimmu carries an R2 date.
 
 ## V: validation, read first. If V1 or V2 fails, no claim is read.
 
@@ -251,8 +254,8 @@ Each claim is read only if V1 and V2 pass. Each gets one of four outcomes:
 * **consistent, not pinned:** the rule gives a range that contains the year;
 * **contradicted:** the rule gives a year or range, and the year is outside
   it;
-* **not dated:** the rule gives no year and no range (for example, E7 with no
-  Y0). The claim is not read. Not dated is an abstention, never evidence
+* **not dated:** the rule gives no year and no range (for example, E7 when
+  no Judah text is dated). The claim is not read. Not dated is an abstention, never evidence
   against the year.
 
 Every year is conditional on the 763 eclipse.
@@ -293,7 +296,8 @@ output has sha256
 * **List:** 270 lines in the composite Eponym List, 216 of them beginning
   with a name (the rest broken or sub-lines). **Chronicle:** 194 lines.
 * **V2:** 746 candidate adjacent name pairs across the 21 manuscripts, from
-  0 to 157 a manuscript. The 95% bar needs about 709.
+  0 to 157 a manuscript. The 95% bar is a share of the pairs whose two
+  names are both found in the composite, not of all 746.
 * **E1-E7:** 7 events, each with at least one source text:
   * Ahab 1;
   * Jehu 5;
@@ -303,7 +307,7 @@ output has sha256
   * the Chronicle line for E6;
   * Hezekiah 17, of which some carry a `līmu` date.
 * **RINAP 3:** 23 of Sennacherib's 261 texts carry a `līmu` line, so E7's
-  bracket has 23 candidate dates.
+  lower end (Y1) has up to 23 candidate dates.
 * **Shalmaneser III:** 12 of 131 texts carry a `līmu` line and 18 a palû
   numeral, the candidates for V3's calibration pairs.
 
