@@ -181,3 +181,12 @@ As B4:
 * the fall of Nineveh (612);
 * any year outside the List's span;
 * any reading of Kings' theology or of Jonah.
+
+## Completion (2026-12-05)
+
+**No-answer: the answer was not computed.** V1 passed (262 of 262 year
+lines). V2a failed: the List manuscripts agree with the List on 766 of 817
+found pairs (93.8%). V2b failed: the Chronicle manuscripts agree with the
+Chronicle on 234 of 247 (94.7%). The bar is 95% for each, so no claim is
+read. Result:
+[`../results/B5-assyrian-eponym-dates-split-2026-12-05.md`](../results/B5-assyrian-eponym-dates-split-2026-12-05.md).

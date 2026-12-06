@@ -21,7 +21,8 @@ ria5, RINAP 1-3), pinned for track
 four. B4 ran on 2026-12-05 and failed validation (manuscript agreement
 94.9%, bar 95%); its follow-up
 [B5](registrations/B5-assyrian-eponym-dates-split.md) checks each
-manuscript family against its own composite. Their web pages state CC BY-SA 3.0 and each archive's
+manuscript family against its own composite, and also failed validation
+(List manuscripts 93.8%, Chronicle manuscripts 94.7%, bar 95% each). Their web pages state CC BY-SA 3.0 and each archive's
 `metadata.json` states CC0; the stricter statement governs here until the
 owner rules otherwise.
 
