@@ -24,7 +24,8 @@ four. B4 ran on 2026-12-05 and failed validation (manuscript agreement
 manuscript family against its own composite, and also failed validation
 (List manuscripts 93.8%, Chronicle manuscripts 94.7%, bar 95% each). The audit of their non-adjacent pairs,
 [B6](registrations/B6-eponym-pair-variant-audit.md), passed validation and showed
-neither claim (gaps 52 of 64, bar 58; inversions 12 of 1,064, bar at most 10). Their web pages state CC BY-SA 3.0 and each archive's
+neither claim (gaps 52 of 64, bar 58; inversions 12 of 1,064, bar at most 10). ORACC's
+project web pages state CC BY-SA 3.0 and each archive's
 `metadata.json` states CC0; the stricter statement governs here until the
 owner rules otherwise.
 

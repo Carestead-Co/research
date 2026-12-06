@@ -37,8 +37,8 @@ output is saved outside the repository, with sha256
 
 * **Every inversion is in the List manuscripts.** The Chronicle
   manuscripts' 13 non-adjacent pairs are all skips.
-* **Most skips are DISPLACE**, 45 of 52: the skipped names appear elsewhere
-  in the same manuscript.
+* **Most skips are DISPLACE**, 45 of 52: at least one skipped name is the
+  first name of some line of the same manuscript.
 * **Skip sizes (D2)** run from 2 to 209 composite positions. 13 of the 52
   skips are of 2 to 5 positions; 15 are of 50 or more.
 
@@ -55,19 +55,22 @@ knowing them.
   * Four have Šamaš-belu-uṣur as their second name (in A01, A02, A04 and
     A06). In each of those four manuscripts the next pair, from
     Šamaš-belu-uṣur, is a DISPLACE of 142 positions to
-    Mannu-ki-Aššur-leʾi. One reading is that these copies name an eponym
-    whose name or lemma differs from the composite's at that place. That
-    reading is unverified.
+    Mannu-ki-Aššur-leʾi. Two readings fit: these copies name an eponym
+    whose name or lemma differs from the composite's at that place, or they
+    share an order different from the composite's. Neither is tested.
   * Four have a king's name as one of the two names: Adad-nerari III,
     Shalmaneser III (Salmanu-ašared III), and Sennacherib (Sin-ahhe-eriba)
-    twice. The registration named this risk: a line's first name need not
-    be its eponym.
+    twice. Each of these kings held the eponymy himself, so the name may
+    be the eponym. Whether these are reading effects, homonym or position
+    effects, or a real difference of order is not tested.
   * Four have neither: Nergal-šarru-uṣur to Inurta-naṣir, Ilu-ittiya to
     Bel-tarṣi-iluma, Aššur-ilaʾi to Nergal-nirka-daʾʾin, and
     Šamaš-kenu-dugul to Aššur-belu-kaʾʾin.
 * **The long DISPLACE skips repeat across manuscripts.** The same 142-, 87-
-  and 56-position skips occur in several copies. This looks more like one
-  reading problem met several times than like independent scribal errors.
+  and 56-position skips occur in several copies. That fits one reading
+  problem met several times, or several copies sharing an order different
+  from the composite's, which is what C2 was registered to detect. B6
+  cannot tell them apart.
 
 ## What this does and does not show
 
@@ -76,8 +79,8 @@ knowing them.
   C1 misses by 6.
 * **Not shown is not refuted.** B6 reads homonyms in the composite's favour,
   so its inversion count is a lower bound; but it also counts every line's
-  first name as its eponym, which the groups above suggest is not always
-  so. The track cannot separate those effects.
+  first name as its eponym, which may not always be so. The track cannot
+  separate those effects from a real difference of order.
 * **The Jonah background answer that prompted B4 to B6 is unchanged.** Its
   Assyrian-period BC years stay at the unverified tier.
 
