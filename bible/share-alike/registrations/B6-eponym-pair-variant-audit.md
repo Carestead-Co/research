@@ -170,3 +170,10 @@ statistical test against a null. Each is a count against a fixed bar.
 * Whether the composite's order is right in absolute terms.
 * The eclipse anchor.
 * Anything about the book of Jonah beyond the edition's reliability.
+
+## Completion (2026-12-05)
+
+**Neither claim shown.** V0 and V1 passed. C1: OMIT + DISPLACE are 52 of
+the 64 non-adjacent pairs (81.3%), bar 58. C2: INVERT is 12 of the 1,064
+found pairs (1.1%), bar at most 10. Result:
+[`../results/B6-eponym-pair-variant-audit-2026-12-05.md`](../results/B6-eponym-pair-variant-audit-2026-12-05.md).
