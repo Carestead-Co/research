@@ -1,0 +1,79 @@
+# The share-alike tier's tracks, one entry each: what was asked, how it came out, and which
+# books of the Bible its evidence is read from. Carestead's research library (a local
+# viewer on the owner's Mac) reads this file to shelve these tracks beside the others. It
+# holds no finding, figure or fitted value from a share-alike source: the registration and
+# the result note are the record, and this file only points to them.
+#
+# Fields of each [[track]]:
+#   id            "B1", "B2", ...: the registration's number
+#   question      the registration's title, after "Track Bn: "
+#   outcome       passed, failed, mixed, no-answer, built or pending. A run whose validation
+#                 failed, so that no claim was read, is no-answer.
+#   books         the Bible books the evidence is read from, most central first, as look.py
+#                 book codes (Gen ... Rev), or OT/NT for a whole testament. The registered scope
+#                 decides: a track that stopped short still lists the books it aimed at. Empty
+#                 when it reads no book of the Bible.
+#   registered    the day the registration merged (YYYY-MM-DD)
+#   resolved      the day the result note merged; empty while pending
+#   registration  the registration's path in this repository
+#   results       the result notes' paths; empty while pending
+
+[[track]]
+id = "B1"
+question = "parallel lines in full: do the two halves of a poetic line share grammar and a field of meaning?"
+outcome = "no-answer"
+books = ["Ps", "Prov", "Job", "Gen", "Exod", "Lev", "Num", "Deut", "Josh", "Judg", "1Sam", "2Sam", "1Kgs", "2Kgs"]
+registered = "2026-11-27"
+resolved = "2026-11-27"
+registration = "bible/share-alike/registrations/B1-parallel-fields.md"
+results = ["bible/share-alike/results/B1-parallel-fields-2026-11-27.md"]
+
+[[track]]
+id = "B2"
+question = "parallel fields in held-out poetry (Song of Songs and Lamentations, poetry only)"
+outcome = "no-answer"
+books = ["Song", "Lam"]
+registered = "2026-11-27"
+resolved = "2026-11-27"
+registration = "bible/share-alike/registrations/B2-parallel-fields-held-out-poetry.md"
+results = ["bible/share-alike/results/B2-parallel-fields-held-out-poetry-2026-11-27.md"]
+
+[[track]]
+id = "B3"
+question = "parallel fields with an agreed join and a coverage bar, on held-out books"
+outcome = "no-answer"
+books = ["Song", "Lam", "Ruth", "1Chr", "2Chr", "Ezra", "Neh", "Esth"]
+registered = "2026-11-27"
+resolved = "2026-11-27"
+registration = "bible/share-alike/registrations/B3-parallel-fields-agreed-join.md"
+results = ["bible/share-alike/results/B3-parallel-fields-agreed-join-2026-11-27.md"]
+
+[[track]]
+id = "B4"
+question = "the years the Assyrian sources give for Israel's and Judah's contacts with Assyria"
+outcome = "no-answer"
+books = ["2Kgs"]
+registered = "2026-12-05"
+resolved = "2026-12-05"
+registration = "bible/share-alike/registrations/B4-assyrian-eponym-dates.md"
+results = ["bible/share-alike/results/B4-assyrian-eponym-dates-2026-12-05.md"]
+
+[[track]]
+id = "B5"
+question = "the years the Assyrian sources give for Israel's and Judah's contacts with Assyria, with each manuscript family checked against its own composite"
+outcome = "no-answer"
+books = ["2Kgs"]
+registered = "2026-12-05"
+resolved = "2026-12-05"
+registration = "bible/share-alike/registrations/B5-assyrian-eponym-dates-split.md"
+results = ["bible/share-alike/results/B5-assyrian-eponym-dates-split-2026-12-05.md"]
+
+[[track]]
+id = "B6"
+question = "what the eponym manuscripts' non-adjacent pairs are: gaps in a shared order, or a different order"
+outcome = "pending"
+books = []
+registered = "2026-12-05"
+resolved = ""
+registration = "bible/share-alike/registrations/B6-eponym-pair-variant-audit.md"
+results = []
