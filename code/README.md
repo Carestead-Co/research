@@ -19,6 +19,7 @@ under CC BY-SA 4.0.
 | `books` | USFM book ids to OSIS codes | The product's `books.rs` |
 | `rng` | The seeded SplitMix64 generator the research tracks draw from: `next_u64`, `below` (one draw per call), `advance`, `shuffle` | The product's `flock_core::scripture_connections::eval::Rng`, copied exactly, with its reference-vector tests |
 | `pin` | Refuse an input whose sha256 is not the pinned one | New |
+| `oracc_look` (binary) | Read-only lookups in the extracted ORACC bundles: a text's lines, words by citation form or guide word, and proper-noun glossary headwords. For private answers; a study reads through `pin` instead | New |
 
 It reads no data by itself: a study fetches each input named in its
 manifest and passes the bytes through `pin` first.
