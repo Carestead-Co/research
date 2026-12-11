@@ -108,11 +108,9 @@ pub fn count(c: &Corpus) -> Count {
         .find(|g| g.iter().any(|l| l.has("antalû")) && g.iter().any(|l| l.has("Šamaš")))
         .and_then(|g| first_name(g[0]).map(|w| w.cf().to_string()));
     let year_lines: Vec<&Line> = c.list.iter().filter(|l| !l.is_subline()).collect();
-    let i0 = anchor.as_deref().and_then(|a| {
-        year_lines
-            .iter()
-            .position(|l| first_name(l).map(Word::cf) == Some(a))
-    });
+    let i0 = anchor
+        .as_deref()
+        .and_then(|a| year_lines.iter().position(|l| first_name(l).map(Word::cf) == Some(a)));
     let rows = match i0 {
         Some(i0) => year_lines
             .iter()
@@ -145,12 +143,7 @@ pub fn v1(k: &Count) -> (bool, usize, usize, Vec<String>) {
         }
     }
     let ok = k.anchor.is_some() && !k.rows.is_empty() && bad.is_empty();
-    (
-        ok,
-        k.rows.len() - bad.len().min(k.rows.len()),
-        k.rows.len(),
-        bad,
-    )
+    (ok, k.rows.len() - bad.len().min(k.rows.len()), k.rows.len(), bad)
 }
 
 /// Year lines' positions by name.
@@ -179,10 +172,7 @@ pub fn years(k: &Count) -> BTreeMap<String, Vec<i32>> {
 /// V2's candidate rule, as the registered unit count applied it: the
 /// citation form begins with an ASCII capital `A`-`Z`.
 fn starts_upper(w: &Word) -> bool {
-    w.cf()
-        .chars()
-        .next()
-        .is_some_and(|c| c.is_ascii_uppercase())
+    w.cf().chars().next().is_some_and(|c| c.is_ascii_uppercase())
 }
 
 /// V2: (candidate pairs, pairs found in the composite, found pairs adjacent).
@@ -196,13 +186,9 @@ pub fn v2(c: &Corpus, k: &Count) -> (usize, usize, usize) {
             .map(|l| l.words.first().filter(|w| starts_upper(w)))
             .collect();
         for w in heads.windows(2) {
-            let (Some(a), Some(b)) = (w[0], w[1]) else {
-                continue;
-            };
+            let (Some(a), Some(b)) = (w[0], w[1]) else { continue };
             cand += 1;
-            let (Some(pa), Some(pb)) = (pos.get(a.cf()), pos.get(b.cf())) else {
-                continue;
-            };
+            let (Some(pa), Some(pb)) = (pos.get(a.cf()), pos.get(b.cf())) else { continue };
             found += 1;
             if pa.iter().any(|i| pb.contains(&(i + 1))) {
                 adj += 1;
@@ -237,13 +223,9 @@ pub fn v2_family(c: &Corpus, prefix: &str, composite: &[Line]) -> (usize, usize,
             .map(|l| l.words.first().filter(|w| w.is_name()))
             .collect();
         for w in heads.windows(2) {
-            let (Some(a), Some(b)) = (w[0], w[1]) else {
-                continue;
-            };
+            let (Some(a), Some(b)) = (w[0], w[1]) else { continue };
             cand += 1;
-            let (Some(pa), Some(pb)) = (pos.get(a.cf()), pos.get(b.cf())) else {
-                continue;
-            };
+            let (Some(pa), Some(pb)) = (pos.get(a.cf()), pos.get(b.cf())) else { continue };
             found += 1;
             if pa.iter().any(|i| pb.contains(&(i + 1))) {
                 adj += 1;
@@ -257,10 +239,7 @@ pub fn v2_family(c: &Corpus, prefix: &str, composite: &[Line]) -> (usize, usize,
 /// the occurrence nearest the year after the previous group's; a group with
 /// no usable name takes the next year down.
 #[must_use]
-pub fn chronicle_years<'a>(
-    c: &'a Corpus,
-    ys: &BTreeMap<String, Vec<i32>>,
-) -> Vec<(i32, Vec<&'a Line>)> {
+pub fn chronicle_years<'a>(c: &'a Corpus, ys: &BTreeMap<String, Vec<i32>>) -> Vec<(i32, Vec<&'a Line>)> {
     let mut out = Vec::new();
     let mut prev: Option<i32> = None;
     for g in groups(&c.chronicle) {
@@ -349,6 +328,7 @@ pub fn reigns(kings: &[King], chron: &[(i32, Vec<&Line>)]) -> BTreeMap<String, R
                     if l.has("kussû") && l.has("ašābu") {
                         acc.entry(&k.cf).or_insert(*y);
                     }
+
                 }
             }
         }
@@ -361,9 +341,7 @@ pub fn reigns(kings: &[King], chron: &[(i32, Vec<&Line>)]) -> BTreeMap<String, R
                 if w.cf() != "šattu" || i == 0 {
                     continue;
                 }
-                let (Some(n), Some(rn)) = (number(&l.words[i - 1]), l.words.get(i + 1)) else {
-                    continue;
-                };
+                let (Some(n), Some(rn)) = (number(&l.words[i - 1]), l.words.get(i + 1)) else { continue };
                 if rn.pos != "RN" {
                     continue;
                 }
@@ -383,8 +361,7 @@ pub fn reigns(kings: &[King], chron: &[(i32, Vec<&Line>)]) -> BTreeMap<String, R
         let his: Vec<(i32, &'static str)> = [
             acc.get(own).map(|y| (*y, "own accession note")),
             span.get(own).map(|s| (s.0, "own year-count note")),
-            prev.and_then(|p| span.get(p.cf.as_str()))
-                .map(|s| (s.1, "previous king's year-count note")),
+            prev.and_then(|p| span.get(p.cf.as_str())).map(|s| (s.1, "previous king's year-count note")),
         ]
         .into_iter()
         .flatten()
@@ -392,19 +369,12 @@ pub fn reigns(kings: &[King], chron: &[(i32, Vec<&Line>)]) -> BTreeMap<String, R
         let hi = his.into_iter().max_by_key(|x| x.0).unwrap_or_else(|| {
             prev.and_then(|p| p.eponym_years.iter().min())
                 .map(|y| (*y, "previous king's last eponym year (fallback)"))
-                .unwrap_or_else(|| {
-                    (
-                        k.eponym_years.iter().copied().max().unwrap_or(0),
-                        "own eponym year (fallback)",
-                    )
-                })
+                .unwrap_or_else(|| (k.eponym_years.iter().copied().max().unwrap_or(0), "own eponym year (fallback)"))
         });
         let los: Vec<(i32, &'static str)> = [
             span.get(own).map(|s| (s.1, "own year-count note")),
-            next.and_then(|n| acc.get(n.cf.as_str()))
-                .map(|y| (*y, "next king's accession note")),
-            next.and_then(|n| span.get(n.cf.as_str()))
-                .map(|s| (s.0 - 1, "next king's year-count note")),
+            next.and_then(|n| acc.get(n.cf.as_str())).map(|y| (*y, "next king's accession note")),
+            next.and_then(|n| span.get(n.cf.as_str())).map(|s| (s.0 - 1, "next king's year-count note")),
         ]
         .into_iter()
         .flatten()
@@ -412,12 +382,7 @@ pub fn reigns(kings: &[King], chron: &[(i32, Vec<&Line>)]) -> BTreeMap<String, R
         let lo = los.into_iter().min_by_key(|x| x.0).unwrap_or_else(|| {
             next.and_then(|n| n.eponym_years.iter().max())
                 .map(|y| (*y, "next king's first eponym year (fallback)"))
-                .unwrap_or_else(|| {
-                    (
-                        k.eponym_years.iter().copied().min().unwrap_or(0),
-                        "own eponym year (fallback)",
-                    )
-                })
+                .unwrap_or_else(|| (k.eponym_years.iter().copied().min().unwrap_or(0), "own eponym year (fallback)"))
         });
         out.insert(
             k.cf.clone(),
@@ -433,22 +398,12 @@ pub fn reigns(kings: &[King], chron: &[(i32, Vec<&Line>)]) -> BTreeMap<String, R
 
 /// R2: the eponym dates in one text, as (line index, year).
 #[must_use]
-pub fn r2_dates(
-    lines: &[Line],
-    ys: &BTreeMap<String, Vec<i32>>,
-    reign: Option<Span>,
-) -> Vec<(usize, i32, String)> {
+pub fn r2_dates(lines: &[Line], ys: &BTreeMap<String, Vec<i32>>, reign: Option<Span>) -> Vec<(usize, i32, String)> {
     let mut out: Vec<(usize, i32, String)> = Vec::new();
     for (i, l) in lines.iter().enumerate() {
-        let Some(p) = l.words.iter().position(|w| w.cf() == "līmu") else {
-            continue;
-        };
-        let Some(name) = l.words[p + 1..].iter().find(|w| w.is_name()) else {
-            continue;
-        };
-        let Some(cands) = ys.get(name.cf()) else {
-            continue;
-        };
+        let Some(p) = l.words.iter().position(|w| w.cf() == "līmu") else { continue };
+        let Some(name) = l.words[p + 1..].iter().find(|w| w.is_name()) else { continue };
+        let Some(cands) = ys.get(name.cf()) else { continue };
         let prev = out.last().map(|x| x.1);
         let pick = cands
             .iter()
@@ -524,11 +479,7 @@ fn palu(l: &Line) -> Vec<(usize, i32)> {
         .iter()
         .enumerate()
         .filter(|(_, w)| w.cf() == "palû")
-        .filter_map(|(q, _)| {
-            q.checked_sub(1)
-                .and_then(|p| numeral(&l.words[p]))
-                .map(|n| (q, n))
-        })
+        .filter_map(|(q, _)| q.checked_sub(1).and_then(|p| numeral(&l.words[p])).map(|n| (q, n)))
         .collect()
 }
 
@@ -578,12 +529,11 @@ pub fn calibrate(
         }
         for (d, y, _) in dates {
             let l = &lines[*d];
-            let q = l.words.iter().position(|w| w.cf() == "līmu").and_then(|p| {
-                l.words[p + 1..]
-                    .iter()
-                    .position(Word::is_name)
-                    .map(|x| p + 1 + x)
-            });
+            let q = l
+                .words
+                .iter()
+                .position(|w| w.cf() == "līmu")
+                .and_then(|p| l.words[p + 1..].iter().position(Word::is_name).map(|x| p + 1 + x));
             if let Some(q) = q {
                 if let Some(p) = place_after(lines, *d, q) {
                     dated.push((*y, p));
@@ -606,12 +556,7 @@ pub fn calibrate(
     }
     if unique_places {
         let one = |v: &[(i32, String)], p: &str| {
-            v.iter()
-                .filter(|x| x.1 == p)
-                .map(|x| x.0)
-                .collect::<BTreeSet<_>>()
-                .len()
-                == 1
+            v.iter().filter(|x| x.1 == p).map(|x| x.0).collect::<BTreeSet<_>>().len() == 1
         };
         let (pc, dc) = (palus.clone(), dated.clone());
         palus.retain(|x| one(&pc, &x.1));
@@ -626,11 +571,7 @@ pub fn calibrate(
         }
     }
     let offsets: BTreeSet<i32> = pairs.iter().map(|(n, y, _)| y + n).collect();
-    let off = if offsets.len() == 1 {
-        offsets.into_iter().next()
-    } else {
-        None
-    };
+    let off = if offsets.len() == 1 { offsets.into_iter().next() } else { None };
     (pairs, off)
 }
 
@@ -657,13 +598,7 @@ pub enum Rules {
 
 /// An event row: name, king, the names that mark it, its rules, and its
 /// fixed source texts (empty: every text of the king naming it).
-type Event = (
-    &'static str,
-    &'static str,
-    &'static [&'static str],
-    Rules,
-    &'static [&'static str],
-);
+type Event = (&'static str, &'static str, &'static [&'static str], Rules, &'static [&'static str]);
 
 /// Which track's rules a run applies. B4's are frozen as registered; B5
 /// (bible/share-alike/registrations/B5-assyrian-eponym-dates-split.md)
@@ -715,11 +650,7 @@ pub fn run(c: &Corpus) -> Run {
 
 #[allow(clippy::cast_precision_loss)]
 fn pct(adj: usize, found: usize) -> f64 {
-    if found == 0 {
-        0.0
-    } else {
-        adj as f64 / found as f64
-    }
+    if found == 0 { 0.0 } else { adj as f64 / found as f64 }
 }
 
 /// Run B4 or B5 and write its report.
@@ -754,10 +685,7 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
         let _ = writeln!(r, "  * {b}");
     }
     if cfg.split_v2 {
-        for (name, (cand, found, adj)) in [
-            ("V2a (List manuscripts against the List)", fa),
-            ("V2b (Chronicle manuscripts against the Chronicle)", fb2),
-        ] {
+        for (name, (cand, found, adj)) in [("V2a (List manuscripts against the List)", fa), ("V2b (Chronicle manuscripts against the Chronicle)", fb2)] {
             let p = pct(adj, found);
             let _ = writeln!(
                 r,
@@ -780,19 +708,13 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
     let _ = writeln!(r, "\n## R4 reigns (D3)\n");
     for kg in &ks {
         let g = reigns[&kg.cf];
-        let _ = writeln!(
-            r,
-            "* {}: {} (from {}; to {}; eponym years {:?})",
-            kg.cf, g.span, g.hi_from, g.lo_from, kg.eponym_years
-        );
+        let _ = writeln!(r, "* {}: {} (from {}; to {}; eponym years {:?})", kg.cf, g.span, g.hi_from, g.lo_from, kg.eponym_years);
     }
 
     // Per-king texts with their R2 dates.
     let mut by_king: BTreeMap<String, Vec<KingText<'_>>> = BTreeMap::new();
     for (id, e, lines) in &c.texts {
-        let Some(kg) = king_for(&ks, &e.ruler) else {
-            continue;
-        };
+        let Some(kg) = king_for(&ks, &e.ruler) else { continue };
         let dates = r2_dates(lines, &ys, reigns.get(&kg.cf).map(|g| g.span));
         by_king
             .entry(kg.cf.clone())
@@ -802,20 +724,12 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
     let mut offsets: BTreeMap<String, Option<i32>> = BTreeMap::new();
     let _ = writeln!(r, "\n## V3 calibration (D3)\n");
     for (kcf, texts) in &by_king {
-        let (pairs, off) = calibrate(
-            texts,
-            &chron,
-            reigns.get(kcf).map(|g| g.span),
-            cfg.unique_places,
-        );
+        let (pairs, off) = calibrate(texts, &chron, reigns.get(kcf).map(|g| g.span), cfg.unique_places);
         let _ = writeln!(
             r,
             "* {kcf}: {} pair(s), offset {}",
             pairs.len(),
-            off.map_or_else(
-                || "none (V3 fails or no pair: R4 for R3 events)".to_string(),
-                |o| o.to_string()
-            )
+            off.map_or_else(|| "none (V3 fails or no pair: R4 for R3 events)".to_string(), |o| o.to_string())
         );
         for (n, y, p) in pairs.iter().take(12) {
             let _ = writeln!(r, "  * palû {n} = {y} at {p}");
@@ -824,42 +738,14 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
     }
 
     // Events E1-E5.
-    let ruler_cf = |name: &str| {
-        king_for(&ks, name)
-            .map(|x| x.cf.clone())
-            .unwrap_or_default()
-    };
+    let ruler_cf = |name: &str| king_for(&ks, name).map(|x| x.cf.clone()).unwrap_or_default();
     // The events table fixes E1's, E3's and E5's source texts; E2 and E4
     // take every text of the king naming the person.
     let events: [Event; 5] = [
-        (
-            "E1 Ahab at Qarqar",
-            "Shalmaneser III",
-            &["Ah-abi"],
-            Rules::EponymOrReign,
-            &["Q004607"],
-        ),
-        (
-            "E2 Jehu's tribute",
-            "Shalmaneser III",
-            &["Iaua"],
-            Rules::PaluOrReign,
-            &[],
-        ),
-        (
-            "E3 Joash's tribute",
-            "Adad-nerari III",
-            &["Iuʾasu"],
-            Rules::Reign,
-            &["Q004755"],
-        ),
-        (
-            "E4 Menahem's tribute",
-            "Tiglath-pileser III",
-            &["Menaheme"],
-            Rules::Reign,
-            &[],
-        ),
+        ("E1 Ahab at Qarqar", "Shalmaneser III", &["Ah-abi"], Rules::EponymOrReign, &["Q004607"]),
+        ("E2 Jehu's tribute", "Shalmaneser III", &["Iaua"], Rules::PaluOrReign, &[]),
+        ("E3 Joash's tribute", "Adad-nerari III", &["Iuʾasu"], Rules::Reign, &["Q004755"]),
+        ("E4 Menahem's tribute", "Tiglath-pileser III", &["Menaheme"], Rules::Reign, &[]),
         (
             "E5 Samaria under Sargon II",
             "Sargon II",
@@ -894,9 +780,7 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
                     continue;
                 }
                 let d = match rules {
-                    Rules::All | Rules::EponymOrReign => {
-                        r2_at(dates, &limu_lines(lines), e).map(|y| (Span::point(y), "R2"))
-                    }
+                    Rules::All | Rules::EponymOrReign => r2_at(dates, &limu_lines(lines), e).map(|y| (Span::point(y), "R2")),
                     _ => None,
                 }
                 .or_else(|| match rules {
@@ -934,18 +818,14 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
 
     // E6: Sennacherib's accession.
     let mut e6 = None;
-    let flat: Vec<(i32, &Line)> = chron
-        .iter()
-        .flat_map(|(y, g)| g.iter().map(move |l| (*y, *l)))
-        .collect();
+    let flat: Vec<(i32, &Line)> = chron.iter().flat_map(|(y, g)| g.iter().map(move |l| (*y, *l))).collect();
     for (i, (y, l)) in flat.iter().enumerate() {
         let senn = l
             .words
             .iter()
             .any(|w| w.pos == "RN" && w.gw.starts_with("Sennacherib"));
         let acc = (l.has("kussû") && l.has("ašābu")) || (l.has("māru") && l.has("šarru"));
-        let death =
-            (i.saturating_sub(3)..i).any(|j| flat[j].1.has("dâku") || flat[j].1.has("dīku"));
+        let death = (i.saturating_sub(3)..i).any(|j| flat[j].1.has("dâku") || flat[j].1.has("dīku"));
         if senn && acc && death {
             e6 = Some(e6.map_or(Span::point(*y), |s: Span| s.join(Span::point(*y))));
         }
@@ -962,19 +842,14 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
     let senn = ruler_cf("Sennacherib");
     let mut judah: Vec<(i32, &str)> = Vec::new();
     for (id, lines, dates) in by_king.get(&senn).map(Vec::as_slice).unwrap_or_default() {
-        let Some(first) = dates.iter().map(|d| d.1).max() else {
-            continue;
-        };
+        let Some(first) = dates.iter().map(|d| d.1).max() else { continue };
         if has_any(lines, &["Hazaqi-Yau", "Ursalimmu"]) {
             judah.push((first, id));
         }
     }
     let y1 = judah.iter().map(|x| x.0).max();
     let acc = reigns.get(&senn).map(|g| g.span.hi);
-    let e7 = y1.zip(acc).map(|(y1, a)| Span {
-        hi: a.max(y1),
-        lo: y1,
-    });
+    let e7 = y1.zip(acc).map(|(y1, a)| Span { hi: a.max(y1), lo: y1 });
     let _ = writeln!(
         r,
         "* E7 the campaign against Hezekiah: {} (Y1 {:?} from {} dated Judah texts; Sennacherib's accession bound {:?})",
@@ -983,71 +858,30 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
         judah.len(),
         acc
     );
-    if reigns
-        .get(&senn)
-        .is_some_and(|g| g.hi_from.contains("eponym"))
-        && e7.is_some()
-    {
-        let _ = writeln!(
-            r,
-            "  * E7's upper end rests on an eponym-year fallback bound"
-        );
+    if reigns.get(&senn).is_some_and(|g| g.hi_from.contains("eponym")) && e7.is_some() {
+        let _ = writeln!(r, "  * E7's upper end rests on an eponym-year fallback bound");
         out.fallback.insert("E7 the campaign against Hezekiah");
     }
     out.events.insert("E7 the campaign against Hezekiah", e7);
 
     // Claims.
-    let _ = writeln!(
-        r,
-        "\n## Claims (every year conditional on the {ECLIPSE_YEAR} eclipse)\n"
-    );
+    let _ = writeln!(r, "\n## Claims (every year conditional on the {ECLIPSE_YEAR} eclipse)\n");
     if !(v1ok && v2ok) {
         let _ = writeln!(r, "V1 or V2 failed: no claim is read.");
     } else {
-        let ev = |n: &str| {
-            out.events
-                .iter()
-                .find(|(k, _)| k.starts_with(n))
-                .and_then(|(_, v)| *v)
-        };
+        let ev = |n: &str| out.events.iter().find(|(k, _)| k.starts_with(n)).and_then(|(_, v)| *v);
         let verdict = |s: Option<Span>, ts: &[i32]| match s {
             None => "not dated".to_string(),
             Some(s) if s.is_point() && ts.contains(&s.hi) => format!("confirmed ({s})"),
             Some(s) if ts.iter().any(|t| s.contains(*t)) => format!("consistent, not pinned ({s})"),
             Some(s) => format!("contradicted ({s})"),
         };
-        let fb = |n: &str| {
-            if out.fallback.iter().any(|k| k.starts_with(n)) {
-                " [rests on a fallback bound]"
-            } else {
-                ""
-            }
-        };
-        let _ = writeln!(
-            r,
-            "* C1 (E1 is 853): {}{}",
-            verdict(ev("E1"), &[853]),
-            fb("E1")
-        );
-        let _ = writeln!(
-            r,
-            "* C2 (E2 is 841): {}{}",
-            verdict(ev("E2"), &[841]),
-            fb("E2")
-        );
-        let _ = writeln!(
-            r,
-            "* C3 (E5 includes 722 or 721): {}{}",
-            verdict(ev("E5"), &[722, 721]),
-            fb("E5")
-        );
+        let fb = |n: &str| if out.fallback.iter().any(|k| k.starts_with(n)) { " [rests on a fallback bound]" } else { "" };
+        let _ = writeln!(r, "* C1 (E1 is 853): {}{}", verdict(ev("E1"), &[853]), fb("E1"));
+        let _ = writeln!(r, "* C2 (E2 is 841): {}{}", verdict(ev("E2"), &[841]), fb("E2"));
+        let _ = writeln!(r, "* C3 (E5 includes 722 or 721): {}{}", verdict(ev("E5"), &[722, 721]), fb("E5"));
         let _ = writeln!(r, "* C4 (E6 is 705): {}", verdict(ev("E6"), &[705]));
-        let _ = writeln!(
-            r,
-            "* C5 (E7 includes 701): {}{}",
-            verdict(ev("E7"), &[701]),
-            fb("E7")
-        );
+        let _ = writeln!(r, "* C5 (E7 includes 701): {}{}", verdict(ev("E7"), &[701]), fb("E7"));
         let (e3, e4) = (ev("E3"), ev("E4"));
         for (s, t) in [(793, 753), (789, 748)] {
             let v = match (e3, e4) {
@@ -1055,27 +889,13 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
                 (Some(_), Some(_)) => "contradicted".to_string(),
                 _ => "not dated".to_string(),
             };
-            let _ = writeln!(
-                r,
-                "* C6 (Jeroboam II {s}-{t} between E3 and E4): {v}{}{}",
-                fb("E3"),
-                fb("E4")
-            );
+            let _ = writeln!(r, "* C6 (Jeroboam II {s}-{t} between E3 and E4): {v}{}{}", fb("E3"), fb("E4"));
         }
     }
 
     // D1: Jeroboam II from Kings' lengths alone, between E3 and E4.
     let _ = writeln!(r, "\n## Descriptive\n");
-    if let (Some(e3), Some(e4)) = (
-        out.events
-            .iter()
-            .find(|(k, _)| k.starts_with("E3"))
-            .and_then(|x| *x.1),
-        out.events
-            .iter()
-            .find(|(k, _)| k.starts_with("E4"))
-            .and_then(|x| *x.1),
-    ) {
+    if let (Some(e3), Some(e4)) = (out.events.iter().find(|(k, _)| k.starts_with("E3")).and_then(|x| *x.1), out.events.iter().find(|(k, _)| k.starts_with("E4")).and_then(|x| *x.1)) {
         // Jeroboam acceded after a Joash tribute year (at most 16 years
         // into Joash), and died within a year before Menahem's accession,
         // which is at most 9 years before a Menahem tribute year.
@@ -1095,9 +915,7 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
     for (kcf, texts) in &by_king {
         for (id, _, dates) in texts {
             if let Some(e) = c.texts.iter().find(|t| t.0 == *id).map(|t| &t.1) {
-                let v = prov
-                    .entry((kcf.clone(), e.provenience.clone()))
-                    .or_default();
+                let v = prov.entry((kcf.clone(), e.provenience.clone())).or_default();
                 v.push(dates.iter().map(|d| d.1).collect());
             }
         }
@@ -1116,11 +934,7 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
             if dated.is_empty() {
                 String::new()
             } else {
-                format!(
-                    ", {}-{}",
-                    dated.iter().max().unwrap_or(&0),
-                    dated.iter().min().unwrap_or(&0)
-                )
+                format!(", {}-{}", dated.iter().max().unwrap_or(&0), dated.iter().min().unwrap_or(&0))
             }
         );
     }
@@ -1130,26 +944,11 @@ pub fn run_with(c: &Corpus, cfg: Config) -> Run {
 
 /// `bible/share-alike/manifest.toml`: the five bundles B4 and B5 read.
 pub const BUNDLES: [(&str, &str); 5] = [
-    (
-        "saao-saas2.zip",
-        "ed724a8fd80dcb8d1691e4af6df10d5077360a5df6dffbc51de4adde88d31547",
-    ),
-    (
-        "riao-ria5.zip",
-        "360910d056d94b49c6d37fdbe8e06b8593b9d2011a892e36503c29e7449e933f",
-    ),
-    (
-        "rinap-rinap1.zip",
-        "0c3c9f23002e0fed22b6498a898bb1199968be30760d244fdb8e0c3ed877c124",
-    ),
-    (
-        "rinap-rinap2.zip",
-        "fc753e90bb736479354bdc80ccf013053585786cd5755e6fc6ef8fd6838cf2b1",
-    ),
-    (
-        "rinap-rinap3.zip",
-        "d8041d9c9fdef51402d7470b0b64993545dda65a1838f3a389620d9e548fc98c",
-    ),
+    ("saao-saas2.zip", "ed724a8fd80dcb8d1691e4af6df10d5077360a5df6dffbc51de4adde88d31547"),
+    ("riao-ria5.zip", "360910d056d94b49c6d37fdbe8e06b8593b9d2011a892e36503c29e7449e933f"),
+    ("rinap-rinap1.zip", "0c3c9f23002e0fed22b6498a898bb1199968be30760d244fdb8e0c3ed877c124"),
+    ("rinap-rinap2.zip", "fc753e90bb736479354bdc80ccf013053585786cd5755e6fc6ef8fd6838cf2b1"),
+    ("rinap-rinap3.zip", "d8041d9c9fdef51402d7470b0b64993545dda65a1838f3a389620d9e548fc98c"),
 ];
 
 const FILES: &str = include_str!("../b4-files.tsv");
@@ -1207,16 +1006,7 @@ pub fn load(dir: &std::path::Path) -> Result<(Corpus, usize, usize), String> {
         }
     }
     let n = files.len();
-    Ok((
-        Corpus {
-            list,
-            chronicle,
-            manuscripts,
-            texts,
-        },
-        n,
-        unreadable,
-    ))
+    Ok((Corpus { list, chronicle, manuscripts, texts }, n, unreadable))
 }
 
 /// B5's unit count, made by the run's own rules and reading no outcome:
@@ -1232,44 +1022,21 @@ pub fn units(c: &Corpus, cfg: Config) -> String {
     let fb = v2_family(c, "SAAS 2 B", &c.chronicle);
     let _ = writeln!(r, "# Track {} unit count\n", cfg.track);
     let _ = writeln!(r, "* List year lines: {}", k.rows.len());
-    let _ = writeln!(
-        r,
-        "* V2a (List manuscripts): {} candidate pairs, {} with both names in the List",
-        fa.0, fa.1
-    );
-    let _ = writeln!(
-        r,
-        "* V2b (Chronicle manuscripts): {} candidate pairs, {} with both names in the Chronicle",
-        fb.0, fb.1
-    );
+    let _ = writeln!(r, "* V2a (List manuscripts): {} candidate pairs, {} with both names in the List", fa.0, fa.1);
+    let _ = writeln!(r, "* V2b (Chronicle manuscripts): {} candidate pairs, {} with both names in the Chronicle", fb.0, fb.1);
     let chron = chronicle_years(c, &ys);
     let ks = kings(c, &k);
     let reigns = reigns(&ks, &chron);
     let mut by_king: BTreeMap<String, Vec<KingText<'_>>> = BTreeMap::new();
     for (id, e, lines) in &c.texts {
-        let Some(kg) = king_for(&ks, &e.ruler) else {
-            continue;
-        };
+        let Some(kg) = king_for(&ks, &e.ruler) else { continue };
         let dates = r2_dates(lines, &ys, reigns.get(&kg.cf).map(|g| g.span));
-        by_king
-            .entry(kg.cf.clone())
-            .or_default()
-            .push((id.as_str(), lines.as_slice(), dates));
+        by_king.entry(kg.cf.clone()).or_default().push((id.as_str(), lines.as_slice(), dates));
     }
     for (kcf, texts) in &by_king {
-        let (pairs, _) = calibrate(
-            texts,
-            &chron,
-            reigns.get(kcf).map(|g| g.span),
-            cfg.unique_places,
-        );
+        let (pairs, _) = calibrate(texts, &chron, reigns.get(kcf).map(|g| g.span), cfg.unique_places);
         let dated = texts.iter().filter(|t| !t.2.is_empty()).count();
-        let _ = writeln!(
-            r,
-            "* {kcf}: {} texts, {dated} with an R2 date, {} calibration pair(s)",
-            texts.len(),
-            pairs.len()
-        );
+        let _ = writeln!(r, "* {kcf}: {} texts, {dated} with an R2 date, {} calibration pair(s)", texts.len(), pairs.len());
     }
     for (name, ruler, cfs) in [
         ("E1", "Shalmaneser III", &["Ah-abi"][..]),
@@ -1284,11 +1051,7 @@ pub fn units(c: &Corpus, cfg: Config) -> String {
             .iter()
             .filter(|(_, e, l)| e.ruler == ruler && has_any(l, cfs))
             .count();
-        let _ = writeln!(
-            r,
-            "* {name}: {n} text(s) of {ruler} naming {}",
-            cfs.join(" or ")
-        );
+        let _ = writeln!(r, "* {name}: {n} text(s) of {ruler} naming {}", cfs.join(" or "));
     }
     r
 }
@@ -1323,22 +1086,12 @@ mod tests {
             ],
             chronicle: vec![
                 line("764", vec![w("B", "PN")]),
-                line(
-                    "763",
-                    vec![w("Bur", "PN"), w("Šamaš", "DN"), w("antalû", "N")],
-                ),
-                line(
-                    "762",
-                    vec![w("C", "PN"), w("ana", "PRP"), w("Arpadda", "SN")],
-                ),
+                line("763", vec![w("Bur", "PN"), w("Šamaš", "DN"), w("antalû", "N")]),
+                line("762", vec![w("C", "PN"), w("ana", "PRP"), w("Arpadda", "SN")]),
             ],
             manuscripts: vec![(
                 "A01".into(),
-                vec![
-                    line("1", vec![w("A", "PN")]),
-                    line("2", vec![w("B", "PN")]),
-                    line("3", vec![w("C", "PN")]),
-                ],
+                vec![line("1", vec![w("A", "PN")]), line("2", vec![w("B", "PN")]), line("3", vec![w("C", "PN")])],
             )],
             texts: Vec::new(),
         }
@@ -1398,16 +1151,7 @@ mod tests {
         n.cf = None;
         n.form = "3-ši".into();
         let l = vec![
-            line(
-                "1",
-                vec![
-                    n,
-                    w("palû", "N"),
-                    w("ištu", "PRP"),
-                    w("Ninua", "SN"),
-                    w("Arpadda", "SN"),
-                ],
-            ),
+            line("1", vec![n, w("palû", "N"), w("ištu", "PRP"), w("Ninua", "SN"), w("Arpadda", "SN")]),
             line("2", vec![w("samānēšret", "NU"), w("palû", "N")]),
             line("3", vec![w("Iaua", "RN")]),
         ];
@@ -1418,15 +1162,7 @@ mod tests {
 
     #[test]
     fn a_calibration_needs_every_pair_to_agree() {
-        let l = vec![line(
-            "1",
-            vec![
-                w("3", "NU"),
-                w("palû", "N"),
-                w("ana", "PRP"),
-                w("Arpadda", "SN"),
-            ],
-        )];
+        let l = vec![line("1", vec![w("3", "NU"), w("palû", "N"), w("ana", "PRP"), w("Arpadda", "SN")])];
         let mut l0 = l.clone();
         l0[0].words[0].form = "3".into();
         let c = corpus();
@@ -1441,24 +1177,13 @@ mod tests {
     #[test]
     fn a_year_count_note_needs_numeral_sattu_king_in_sequence() {
         let kings = vec![
-            King {
-                cf: "K1".into(),
-                gw: String::new(),
-                eponym_years: vec![800],
-            },
-            King {
-                cf: "K2".into(),
-                gw: String::new(),
-                eponym_years: vec![780],
-            },
+            King { cf: "K1".into(), gw: String::new(), eponym_years: vec![800] },
+            King { cf: "K2".into(), gw: String::new(), eponym_years: vec![780] },
         ];
         let mut n = w("x", "NU");
         n.cf = None;
         n.form = "28".into();
-        let note = line(
-            "782a",
-            vec![n.clone(), w("šattu", "N"), w("K1", "RN"), w("K2", "RN")],
-        );
+        let note = line("782a", vec![n.clone(), w("šattu", "N"), w("K1", "RN"), w("K2", "RN")]);
         let stray = line("770a", vec![w("K2", "RN"), n, w("šattu", "N")]);
         let g = vec![(782, vec![&note]), (770, vec![&stray])];
         let r = reigns(&kings, &g);
@@ -1471,18 +1196,8 @@ mod tests {
     fn v2_family_reads_names_by_lemma_against_its_own_composite() {
         let mut c = corpus();
         c.manuscripts = vec![
-            (
-                "SAAS 2 A01".into(),
-                vec![line("1", vec![w("A", "PN")]), line("2", vec![w("B", "PN")])],
-            ),
-            (
-                "SAAS 2 B01".into(),
-                vec![
-                    line("1", vec![w("B", "PN")]),
-                    line("2", vec![w("Šamaš", "DN")]),
-                    line("3", vec![w("C", "PN")]),
-                ],
-            ),
+            ("SAAS 2 A01".into(), vec![line("1", vec![w("A", "PN")]), line("2", vec![w("B", "PN")])]),
+            ("SAAS 2 B01".into(), vec![line("1", vec![w("B", "PN")]), line("2", vec![w("Šamaš", "DN")]), line("3", vec![w("C", "PN")])]),
         ];
         // A01's pair (A, B) is adjacent in the List.
         assert_eq!(v2_family(&c, "SAAS 2 A", &c.list), (1, 1, 1));
@@ -1497,14 +1212,8 @@ mod tests {
         let mut d4 = w("4", "NU");
         d4.form = "4".into();
         let l = vec![
-            line(
-                "1",
-                vec![d3, w("palû", "N"), w("ana", "PRP"), w("Arpadda", "SN")],
-            ),
-            line(
-                "2",
-                vec![d4, w("palû", "N"), w("ana", "PRP"), w("Arpadda", "SN")],
-            ),
+            line("1", vec![d3, w("palû", "N"), w("ana", "PRP"), w("Arpadda", "SN")]),
+            line("2", vec![d4, w("palû", "N"), w("ana", "PRP"), w("Arpadda", "SN")]),
         ];
         let c = corpus();
         let k = count(&c);
@@ -1518,21 +1227,10 @@ mod tests {
     #[test]
     fn reigns_read_accession_and_year_count_notes() {
         let kings = vec![
-            King {
-                cf: "K1".into(),
-                gw: String::new(),
-                eponym_years: vec![800],
-            },
-            King {
-                cf: "K2".into(),
-                gw: String::new(),
-                eponym_years: vec![780],
-            },
+            King { cf: "K1".into(), gw: String::new(), eponym_years: vec![800] },
+            King { cf: "K2".into(), gw: String::new(), eponym_years: vec![780] },
         ];
-        let acc = line(
-            "790a",
-            vec![w("K2", "RN"), w("kussû", "N"), w("ašābu", "V")],
-        );
+        let acc = line("790a", vec![w("K2", "RN"), w("kussû", "N"), w("ašābu", "V")]);
         let g = vec![(790, vec![&acc])];
         let r = reigns(&kings, &g);
         assert_eq!(r["K2"].span.hi, 790);

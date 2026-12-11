@@ -45,22 +45,12 @@ fn heads(lines: &[Line]) -> Vec<Option<&Word>> {
 
 /// Per family: (candidates, found, adjacent, classified non-adjacent pairs).
 #[must_use]
-pub fn audit(
-    c: &Corpus,
-    family: &'static str,
-    prefix: &str,
-    composite: &[Line],
-) -> (usize, usize, usize, Vec<Pair>) {
+pub fn audit(c: &Corpus, family: &'static str, prefix: &str, composite: &[Line]) -> (usize, usize, usize, Vec<Pair>) {
     let pos = name_positions(composite);
     let year_names: Vec<Option<String>> = composite
         .iter()
         .filter(|l| !l.is_subline())
-        .map(|l| {
-            l.words
-                .iter()
-                .find(|w| w.is_name())
-                .map(|w| w.cf().to_string())
-        })
+        .map(|l| l.words.iter().find(|w| w.is_name()).map(|w| w.cf().to_string()))
         .collect();
     let (mut cand, mut found, mut adj) = (0, 0, 0);
     let mut out = Vec::new();
@@ -73,13 +63,9 @@ pub fn audit(
             .filter_map(|l| l.words.iter().find(|w| w.is_name()).map(Word::cf))
             .collect();
         for w in hs.windows(2) {
-            let (Some(a), Some(b)) = (w[0], w[1]) else {
-                continue;
-            };
+            let (Some(a), Some(b)) = (w[0], w[1]) else { continue };
             cand += 1;
-            let (Some(pa), Some(pb)) = (pos.get(a.cf()), pos.get(b.cf())) else {
-                continue;
-            };
+            let (Some(pa), Some(pb)) = (pos.get(a.cf()), pos.get(b.cf())) else { continue };
             found += 1;
             if pa.iter().any(|i| pb.contains(&(i + 1))) {
                 adj += 1;
@@ -87,11 +73,7 @@ pub fn audit(
             }
             let gap = pa
                 .iter()
-                .flat_map(|i| {
-                    pb.iter()
-                        .filter(move |j| **j > i + 1)
-                        .map(move |j| (*i, j - i))
-                })
+                .flat_map(|i| pb.iter().filter(move |j| **j > i + 1).map(move |j| (*i, j - i)))
                 .min_by_key(|x| x.1);
             let class = if a.cf() == b.cf() {
                 Class::Repeat
@@ -111,11 +93,7 @@ pub fn audit(
                 a: a.cf().to_string(),
                 b: b.cf().to_string(),
                 class,
-                gap: if matches!(class, Class::Omit | Class::Displace) {
-                    gap.map(|x| x.1)
-                } else {
-                    None
-                },
+                gap: if matches!(class, Class::Omit | Class::Displace) { gap.map(|x| x.1) } else { None },
             });
         }
     }
@@ -127,16 +105,9 @@ pub fn audit(
 #[must_use]
 pub fn units(c: &Corpus) -> String {
     let mut r = String::from("# Track B6 unit count\n\n");
-    for (f, p, comp) in [
-        ("List", "SAAS 2 A", &c.list),
-        ("Chronicle", "SAAS 2 B", &c.chronicle),
-    ] {
+    for (f, p, comp) in [("List", "SAAS 2 A", &c.list), ("Chronicle", "SAAS 2 B", &c.chronicle)] {
         let (cand, found, adj, pairs) = audit(c, f, p, comp);
-        let _ = writeln!(
-            r,
-            "* {f} manuscripts: {cand} candidate pairs, {found} found, {} non-adjacent",
-            found - adj
-        );
+        let _ = writeln!(r, "* {f} manuscripts: {cand} candidate pairs, {found} found, {} non-adjacent", found - adj);
         debug_assert_eq!(pairs.len(), found - adj);
     }
     r
@@ -146,27 +117,13 @@ pub fn units(c: &Corpus) -> String {
 #[must_use]
 pub fn run(c: &Corpus, registered: &[(usize, usize, usize)]) -> String {
     let mut r = String::from("# Track B6 run\n\n## V\n\n");
-    let fams = [
-        ("List", "SAAS 2 A", &c.list),
-        ("Chronicle", "SAAS 2 B", &c.chronicle),
-    ];
-    let res: Vec<_> = fams
-        .iter()
-        .map(|(f, p, comp)| audit(c, f, p, comp))
-        .collect();
+    let fams = [("List", "SAAS 2 A", &c.list), ("Chronicle", "SAAS 2 B", &c.chronicle)];
+    let res: Vec<_> = fams.iter().map(|(f, p, comp)| audit(c, f, p, comp)).collect();
     let got: Vec<(usize, usize, usize)> = res.iter().map(|x| (x.0, x.1, x.1 - x.2)).collect();
     let v0 = got == registered;
     let v1 = res.iter().all(|x| x.3.len() == x.1 - x.2);
-    let _ = writeln!(
-        r,
-        "* V0 (units equal the registered count {registered:?}): {got:?}: {}",
-        if v0 { "PASS" } else { "FAIL" }
-    );
-    let _ = writeln!(
-        r,
-        "* V1 (every non-adjacent pair has exactly one class): {}",
-        if v1 { "PASS" } else { "FAIL" }
-    );
+    let _ = writeln!(r, "* V0 (units equal the registered count {registered:?}): {got:?}: {}", if v0 { "PASS" } else { "FAIL" });
+    let _ = writeln!(r, "* V1 (every non-adjacent pair has exactly one class): {}", if v1 { "PASS" } else { "FAIL" });
     let all: Vec<&Pair> = res.iter().flat_map(|x| x.3.iter()).collect();
     let found: usize = res.iter().map(|x| x.1).sum();
     let mut n: BTreeMap<Class, usize> = BTreeMap::new();
@@ -215,22 +172,10 @@ pub fn run(c: &Corpus, registered: &[(usize, usize, usize)]) -> String {
             *gaps.entry(g).or_default() += 1;
         }
     }
-    let _ = writeln!(
-        r,
-        "* D2 skip gaps (composite positions apart: pairs): {gaps:?}"
-    );
+    let _ = writeln!(r, "* D2 skip gaps (composite positions apart: pairs): {gaps:?}");
     let _ = writeln!(r, "* D3 every non-adjacent pair:");
     for p in &all {
-        let _ = writeln!(
-            r,
-            "  * {} {}: {} -> {}: {:?}{}",
-            p.family,
-            p.manuscript,
-            p.a,
-            p.b,
-            p.class,
-            p.gap.map_or(String::new(), |g| format!(" (gap {g})"))
-        );
+        let _ = writeln!(r, "  * {} {}: {} -> {}: {:?}{}", p.family, p.manuscript, p.a, p.b, p.class, p.gap.map_or(String::new(), |g| format!(" (gap {g})")));
     }
     r
 }
@@ -240,35 +185,17 @@ mod tests {
     use super::*;
 
     fn w(cf: &str) -> Word {
-        Word {
-            cf: Some(cf.into()),
-            gw: String::new(),
-            pos: "PN".into(),
-            form: String::new(),
-        }
+        Word { cf: Some(cf.into()), gw: String::new(), pos: "PN".into(), form: String::new() }
     }
     fn line(label: &str, n: &str) -> Line {
-        Line {
-            label: label.into(),
-            words: vec![w(n)],
-        }
+        Line { label: label.into(), words: vec![w(n)] }
     }
 
     fn corpus(ms: &[&str]) -> Corpus {
         Corpus {
-            list: ["A", "B", "C", "D", "E"]
-                .iter()
-                .enumerate()
-                .map(|(i, n)| line(&i.to_string(), n))
-                .collect(),
+            list: ["A", "B", "C", "D", "E"].iter().enumerate().map(|(i, n)| line(&i.to_string(), n)).collect(),
             chronicle: Vec::new(),
-            manuscripts: vec![(
-                "SAAS 2 A01".into(),
-                ms.iter()
-                    .enumerate()
-                    .map(|(i, n)| line(&i.to_string(), n))
-                    .collect(),
-            )],
+            manuscripts: vec![("SAAS 2 A01".into(), ms.iter().enumerate().map(|(i, n)| line(&i.to_string(), n)).collect())],
             texts: Vec::new(),
         }
     }
@@ -300,10 +227,7 @@ mod tests {
         let mut c = corpus(&["A", "C"]);
         let mut formula = w("ina");
         formula.pos = "PRP".into();
-        c.manuscripts[0].1.push(Line {
-            label: "9".into(),
-            words: vec![formula, w("B")],
-        });
+        c.manuscripts[0].1.push(Line { label: "9".into(), words: vec![formula, w("B")] });
         let (_, _, _, pairs) = audit(&c, "List", "SAAS 2 A", &c.list);
         assert_eq!(pairs[0].class, Class::Displace);
     }
