@@ -207,6 +207,24 @@ attribution = "State Archives of Assyria online (SAAo), Oracc, the Open Richly A
 admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
 tracks      = []
 
+# ATAE Guzana subproject archive (archival texts from Tell Halaf), with its
+# texts. ATAE is not in the 2026-12-05 admission; this one subproject was
+# admitted by name on 2026-12-12, and no other ATAE subproject is. Fetched the
+# same day for a private Jonah answer (P527341, TH 5: a king's order to weep
+# and pray), to ~/research-assets-tier-b/oracc/2026-12-12-guzana/; never
+# committed. Licence as above. No track reads it yet.
+
+[[dataset]]
+id          = "oracc-atae-guzana-json"
+description = "ATAE Guzana subproject JSON archive: Neo-Assyrian Archival Texts from Guzana (Tell Halaf), with the texts (212 files); Last-Modified 2023-07-28"
+url         = "https://oracc.museum.upenn.edu/json/atae-guzana.zip"
+sha256      = "b2eefe9241684fda05e15f2c661bc8b41ea118e2ca7b5b7aaf31f9fcf9931628"
+bytes       = 1479278
+licence     = "CC BY-SA 3.0 (project web pages); CC0 (the archive's metadata.json)"
+attribution = "Archival Texts of the Assyrian Empire (ATAE), Guzana, Oracc, the Open Richly Annotated Cuneiform Corpus. TH 5 (P527341): adapted from A. Dornauer, Das Archiv des assyrischen Statthalters Mannu-ki-Assur von Guzana/Tall Halaf (2014), by Frauke Weierhaeuser for MOCCI; lemmatised by Jamie Novotny and Poppy Tushingham."
+admitted    = "2026-12-12, Carestead's owner (ATAE Guzana share-alike admission)"
+tracks      = []
+
 # Qumran-Digital: Text und Lexikon (DFG project 465277421, Niedersaechsische
 # Akademie der Wissenschaften zu Goettingen), data version 2026-10-06, as the
 # Text-Fabric dataset rdtaylorjr/qumran at commit 80230c30bc48d34ab600db597e12f16acd987713,
