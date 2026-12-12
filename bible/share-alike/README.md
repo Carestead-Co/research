@@ -23,7 +23,9 @@ ria5, RINAP 1-3), pinned for track
 four. RINAP 4 and 5 (Esarhaddon, Ashurbanipal) were fetched on 2026-12-11 and
 pinned there too, and so were SAAo's SAA 8 and SAA 10 (the court scholars'
 astrological reports and letters) on 2026-12-12; no track reads any of the
-four yet. B4 ran on 2026-12-05 and failed validation (manuscript agreement
+four yet. One subproject of a fourth
+corpus, ATAE's Guzana archive, was admitted by name, fetched and pinned on
+2026-12-12; no track reads it, and no other ATAE subproject is admitted. B4 ran on 2026-12-05 and failed validation (manuscript agreement
 94.9%, bar 95%); its follow-up
 [B5](registrations/B5-assyrian-eponym-dates-split.md) checks each
 manuscript family against its own composite, and also failed validation
