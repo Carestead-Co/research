@@ -207,6 +207,23 @@ attribution = "State Archives of Assyria online (SAAo), Oracc, the Open Richly A
 admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
 tracks      = []
 
+# SAA 2 subproject archive (Neo-Assyrian treaties and loyalty oaths), with its
+# texts. Covered by the SAAo admission of 2026-12-05. Fetched on 2026-12-12 for
+# a private Jonah answer (P336126, SAA 2 5: Esarhaddon's treaty with Baal of
+# Tyre), to ~/research-assets-tier-b/oracc/2026-12-12-saa02/; never committed.
+# Licence as above. No track reads it yet.
+
+[[dataset]]
+id          = "oracc-saao-saa02-json"
+description = "SAA 2 subproject JSON archive: Neo-Assyrian Treaties and Loyalty Oaths, with the texts (15 files); Last-Modified 2024-06-07"
+url         = "https://oracc.museum.upenn.edu/json/saao-saa02.zip"
+sha256      = "971e2c935931a7ea444853eca55e1bc28eb0b03a6f3c496a49394df24f46ce29"
+bytes       = 2643256
+licence     = "CC BY-SA 3.0 (project web pages); CC0 (the archive's metadata.json)"
+attribution = "State Archives of Assyria online (SAAo), Oracc, the Open Richly Annotated Cuneiform Corpus; adapted from S. Parpola and K. Watanabe, Neo-Assyrian Treaties and Loyalty Oaths (SAA 2, 1988), and, for the Tell Tayinat text (P500551), J. Lauinger, Journal of Cuneiform Studies 64 (2012); lemmatised by Mikko Luukko."
+admitted    = "2026-12-05, Carestead's owner (ORACC share-alike admission)"
+tracks      = []
+
 # ATAE Guzana subproject archive (archival texts from Tell Halaf), with its
 # texts. ATAE is not in the 2026-12-05 admission; this one subproject was
 # admitted by name on 2026-12-12, and no other ATAE subproject is. Fetched the
